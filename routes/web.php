@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeAssetController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EmployeeLoanController;
@@ -27,7 +28,7 @@ Route::inertia('/', 'welcome')->name('home');
 Route::get('/verify/paklaring/{token}', [OffboardingController::class, 'showLetter'])->name('paklaring.verify');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', fn () => Inertia::render('dashboard'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('dashboard')->group(function () {
         Route::prefix('organization')->name('organization.')->group(function () {
