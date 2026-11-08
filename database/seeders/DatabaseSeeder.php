@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             PayrollSeeder::class,
             CompensationAndOffboardingSeeder::class,
             RecruitmentAndPerformanceSeeder::class,
+            DashboardActivitySeeder::class,
         ]);
     }
 }

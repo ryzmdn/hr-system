@@ -151,6 +151,21 @@ class RecruitmentAndPerformanceSeeder extends Seeder
             ]
         );
 
+        RecruitmentCandidate::firstOrCreate(
+            ['email' => 'rizki.firmansyah@example.com'],
+            [
+                'job_posting_id' => $postingFrontend->id,
+                'name' => 'Rizki Firmansyah, S.Kom',
+                'phone_number' => '081288889999',
+                'portfolio_url' => 'https:' . chr(47) . chr(47) . 'github.com/rizkifirmansyah',
+                'stage' => CandidateStage::Hired,
+                'rating' => 5,
+                'expected_salary' => 18000000.0,
+                'offered_salary' => 18000000.0,
+                'notes' => 'Kandidat resmi menerima offering letter dan bridging ke onboarding.',
+            ]
+        );
+
         $periodQ4 = PerformancePeriod::firstOrCreate(
             ['name' => 'Siklus OKR & KPI Kuartal 4 2026'],
             [
@@ -172,6 +187,7 @@ class RecruitmentAndPerformanceSeeder extends Seeder
         $budi = Employee::where('nik', 'EMP202302005')->first();
         $siti = Employee::where('nik', 'EMP202403006')->first();
         $dian = Employee::where('nik', 'EMP202201004')->first();
+        $maya = Employee::where('nik', 'EMP202311008')->first();
 
         if ($budi && $dian) {
             $appraisalBudi = PerformanceAppraisal::firstOrCreate(
@@ -279,6 +295,21 @@ class RecruitmentAndPerformanceSeeder extends Seeder
                 ]
             );
         }
+
+        if ($maya && $dian) {
+            PerformanceAppraisal::firstOrCreate(
+                [
+                    'performance_period_id' => $periodQ4->id,
+                    'employee_id' => $maya->id,
+                ],
+                [
+                    'evaluator_id' => $dian->id,
+                    'overall_score' => 78.5,
+                    'rating_grade' => PerformanceRatingGrade::C,
+                    'feedback' => 'Tingkatkan akurasi automasi pengujian modul end-to-end.',
+                    'status' => AppraisalStatus::Submitted,
+                ]
+            );
+        }
     }
 }
-
