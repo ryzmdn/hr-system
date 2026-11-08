@@ -85,7 +85,11 @@ class DashboardMetricsService
         $today = Carbon::today()->toDateString();
         $totalActiveEmployees = Employee::where('status', EmployeeStatus::Active)->count();
 
-        $todayAttendanceCount = AttendanceLog::whereDate('date', $today)->distinct('employee_id')->count('employee_id');
+        $todayAttendanceCount = AttendanceLog::whereDate('recorded_at', $today)
+            ->where('type', 'CLOCK_IN')
+            ->distinct('employee_id')
+            ->count('employee_id');
+
         $attendanceRate = $totalActiveEmployees > 0
             ? round(($todayAttendanceCount / $totalActiveEmployees) * 100, 1)
             : 0.0;
@@ -107,9 +111,13 @@ class DashboardMetricsService
         ])->all();
 
         $attendanceTrend = collect(range(6, 0))->map(function (int $daysAgo) {
-            $date = Carbon::today()->subDays($daysAgo)->toDateString();
-            $dayLabel = Carbon::today()->subDays($daysAgo)->isoFormat('dd');
-            $hadir = AttendanceLog::whereDate('date', $date)->count();
+            $target = Carbon::today()->subDays($daysAgo);
+            $date = $target->toDateString();
+            $dayLabel = $target->isoFormat('dd');
+            $hadir = AttendanceLog::whereDate('recorded_at', $date)
+                ->where('type', 'CLOCK_IN')
+                ->distinct('employee_id')
+                ->count('employee_id');
             return [
                 'name' => $dayLabel,
                 'hadir' => $hadir,
@@ -160,7 +168,10 @@ class DashboardMetricsService
     {
         $today = Carbon::today()->toDateString();
         $totalActive = Employee::where('status', EmployeeStatus::Active)->count();
-        $todayCheckedIn = AttendanceLog::whereDate('date', $today)->count();
+        $todayCheckedIn = AttendanceLog::whereDate('recorded_at', $today)
+            ->where('type', 'CLOCK_IN')
+            ->distinct('employee_id')
+            ->count('employee_id');
 
         $statusDistribution = [
             ['name' => 'PKWTT', 'count' => Employee::where('status', EmployeeStatus::Active)->where('employment_status', 'PKWTT')->count()],
@@ -177,9 +188,13 @@ class DashboardMetricsService
         ];
 
         $attendanceWeekly = collect(range(6, 0))->map(function (int $daysAgo) {
-            $date = Carbon::today()->subDays($daysAgo)->toDateString();
-            $dayLabel = Carbon::today()->subDays($daysAgo)->isoFormat('dd');
-            $clockIns = AttendanceLog::whereDate('date', $date)->count();
+            $target = Carbon::today()->subDays($daysAgo);
+            $date = $target->toDateString();
+            $dayLabel = $target->isoFormat('dd');
+            $clockIns = AttendanceLog::whereDate('recorded_at', $date)
+                ->where('type', 'CLOCK_IN')
+                ->distinct('employee_id')
+                ->count('employee_id');
             return [
                 'name' => $dayLabel,
                 'hadir' => $clockIns,
@@ -313,7 +328,8 @@ class DashboardMetricsService
 
         $today = Carbon::today()->toDateString();
         $presentCount = AttendanceLog::whereIn('employee_id', $teamEmployeeIds)
-            ->whereDate('date', $today)
+            ->whereDate('recorded_at', $today)
+            ->where('type', 'CLOCK_IN')
             ->distinct('employee_id')
             ->count('employee_id');
 
@@ -332,11 +348,14 @@ class DashboardMetricsService
         ];
 
         $weeklyAttendance = collect(range(6, 0))->map(function (int $daysAgo) use ($teamEmployeeIds) {
-            $date = Carbon::today()->subDays($daysAgo)->toDateString();
-            $dayLabel = Carbon::today()->subDays($daysAgo)->isoFormat('dd');
+            $target = Carbon::today()->subDays($daysAgo);
+            $date = $target->toDateString();
+            $dayLabel = $target->isoFormat('dd');
             $hadir = AttendanceLog::whereIn('employee_id', $teamEmployeeIds)
-                ->whereDate('date', $date)
-                ->count();
+                ->whereDate('recorded_at', $date)
+                ->where('type', 'CLOCK_IN')
+                ->distinct('employee_id')
+                ->count('employee_id');
             return [
                 'name' => $dayLabel,
                 'hadir' => $hadir,
@@ -382,8 +401,18 @@ class DashboardMetricsService
         $employee = $user->employee;
         $today = Carbon::today()->toDateString();
 
-        $todayLog = $employee
-            ? AttendanceLog::where('employee_id', $employee->id)->whereDate('date', $today)->first()
+        $todayClockInLog = $employee
+            ? AttendanceLog::where('employee_id', $employee->id)
+                ->whereDate('recorded_at', $today)
+                ->where('type', 'CLOCK_IN')
+                ->first()
+            : null;
+
+        $todayClockOutLog = $employee
+            ? AttendanceLog::where('employee_id', $employee->id)
+                ->whereDate('recorded_at', $today)
+                ->where('type', 'CLOCK_OUT')
+                ->first()
             : null;
 
         $leaveBalance = $employee
@@ -410,9 +439,11 @@ class DashboardMetricsService
 
         $currentMonthLogs = $employee
             ? AttendanceLog::where('employee_id', $employee->id)
-                ->whereMonth('date', Carbon::today()->month)
-                ->whereYear('date', Carbon::today()->year)
-                ->count()
+                ->where('type', 'CLOCK_IN')
+                ->whereMonth('recorded_at', Carbon::today()->month)
+                ->whereYear('recorded_at', Carbon::today()->year)
+                ->distinct()
+                ->count('recorded_at')
             : 0;
 
         $monthlyOvertimeHours = $employee
@@ -472,8 +503,8 @@ class DashboardMetricsService
                 'employee_name' => $employee?->name ?? $user->name,
                 'nik' => $employee?->nik ?? '-',
                 'department' => $employee?->department?->name ?? '-',
-                'today_clock_in' => $todayLog?->clock_in ? Carbon::parse($todayLog->clock_in)->format('H:i') : null,
-                'today_clock_out' => $todayLog?->clock_out ? Carbon::parse($todayLog->clock_out)->format('H:i') : null,
+                'today_clock_in' => $todayClockInLog ? $todayClockInLog->recorded_at->format('H:i') : null,
+                'today_clock_out' => $todayClockOutLog ? $todayClockOutLog->recorded_at->format('H:i') : null,
                 'leave_balance' => (int) $leaveBalance,
                 'latest_take_home_pay' => (float) ($latestPayslip?->take_home_pay ?? 0),
                 'active_loan_balance' => (float) ($activeLoan?->remaining_amount ?? 0),

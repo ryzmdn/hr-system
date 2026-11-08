@@ -103,6 +103,7 @@ class CompensationAndOffboardingSeeder extends Seeder
         $siti = Employee::where('nik', 'EMP202403006')->first();
         $denny = Employee::where('nik', 'EMP202406009')->first();
         $eko = Employee::where('nik', 'EMP202208011')->first();
+        $maya = Employee::where('nik', 'EMP202311008')->first();
         $financeUser = User::where('email', 'finance.manager@enterprise.co.id')->first();
         $hrUser = User::where('email', 'hr.director@enterprise.co.id')->first();
 
@@ -119,6 +120,20 @@ class CompensationAndOffboardingSeeder extends Seeder
                     'status' => 'PAID',
                     'approved_by_user_id' => $financeUser?->id,
                     'paid_at' => Carbon::now()->subDays(18)->toDateTimeString(),
+                ]
+            );
+
+            ReimbursementRequest::firstOrCreate(
+                ['claim_number' => 'CLM-2026-0002'],
+                [
+                    'employee_id' => $budi->id,
+                    'reimbursement_type_id' => $medOp->id,
+                    'receipt_date' => Carbon::now()->subDays(3)->toDateString(),
+                    'amount' => 1250000.0,
+                    'approved_amount' => 0.0,
+                    'description' => 'Pemeriksaan laboratorium dan konsultasi spesialis THT',
+                    'status' => 'SUBMITTED',
+                    'approved_by_user_id' => null,
                 ]
             );
 
@@ -153,6 +168,20 @@ class CompensationAndOffboardingSeeder extends Seeder
         }
 
         if ($siti) {
+            ReimbursementRequest::firstOrCreate(
+                ['claim_number' => 'CLM-2026-0003'],
+                [
+                    'employee_id' => $siti->id,
+                    'reimbursement_type_id' => $medOpt->id,
+                    'receipt_date' => Carbon::now()->subDays(2)->toDateString(),
+                    'amount' => 750000.0,
+                    'approved_amount' => 0.0,
+                    'description' => 'Klaim penggantian frame kacamata dan lensa silindris',
+                    'status' => 'SUBMITTED',
+                    'approved_by_user_id' => null,
+                ]
+            );
+
             EmployeeAsset::firstOrCreate(
                 ['asset_tag' => 'AST-NB-002'],
                 [
@@ -169,6 +198,34 @@ class CompensationAndOffboardingSeeder extends Seeder
         }
 
         if ($denny) {
+            ReimbursementRequest::firstOrCreate(
+                ['claim_number' => 'CLM-2026-0004'],
+                [
+                    'employee_id' => $denny->id,
+                    'reimbursement_type_id' => $trvAir->id,
+                    'receipt_date' => Carbon::now()->subDays(4)->toDateString(),
+                    'amount' => 2850000.0,
+                    'approved_amount' => 0.0,
+                    'description' => 'Tiket pesawat Garuda Indonesia Surabaya-Jakarta PP dinas',
+                    'status' => 'SUBMITTED',
+                    'approved_by_user_id' => null,
+                ]
+            );
+
+            ReimbursementRequest::firstOrCreate(
+                ['claim_number' => 'CLM-2026-0005'],
+                [
+                    'employee_id' => $denny->id,
+                    'reimbursement_type_id' => $trvHot->id,
+                    'receipt_date' => Carbon::now()->subDays(4)->toDateString(),
+                    'amount' => 1500000.0,
+                    'approved_amount' => 0.0,
+                    'description' => 'Akomodasi Hotel 2 malam meeting koordinasi pusat',
+                    'status' => 'SUBMITTED',
+                    'approved_by_user_id' => null,
+                ]
+            );
+
             EmployeeAsset::firstOrCreate(
                 ['asset_tag' => 'AST-VH-001'],
                 [
@@ -181,6 +238,20 @@ class CompensationAndOffboardingSeeder extends Seeder
                     'bast_number' => 'BAST-2024-088',
                     'status' => AssetStatus::Assigned->value,
                     'notes' => 'Mobil dinas operasional cabang Surabaya nopol L 1234 ABC',
+                ]
+            );
+        }
+
+        if ($maya) {
+            OffboardingRequest::firstOrCreate(
+                ['employee_id' => $maya->id],
+                [
+                    'type' => OffboardingType::Resignation->value,
+                    'reason' => 'Melanjutkan studi pendidikan magister di luar negeri.',
+                    'notice_date' => Carbon::now()->subDays(10)->toDateString(),
+                    'effective_date' => Carbon::now()->addDays(20)->toDateString(),
+                    'status' => OffboardingStatus::InProgress->value,
+                    'approved_by_user_id' => $hrUser?->id,
                 ]
             );
         }
