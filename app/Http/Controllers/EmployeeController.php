@@ -252,7 +252,7 @@ class EmployeeController extends Controller
 
         $this->employeeService->recordCareerTransition(
             $employee,
-            $validated['change_type'],
+            CareerChangeType::from($validated['change_type']),
             $validated['effective_start_date'],
             (float) $validated['base_salary'],
             (int) $validated['branch_id'],

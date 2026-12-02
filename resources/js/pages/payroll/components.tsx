@@ -61,7 +61,7 @@ export default function SalaryComponentsPage({
     const [componentForm, setComponentForm] = useState({
         code: '',
         name: '',
-        type: 'ALLOWANCE_FIXED',
+        type: componentTypes[0]?.value ?? 'ALLOWANCE',
         is_taxable: true,
         is_bpjs_tk_base: false,
         is_bpjs_kes_base: false,
@@ -91,7 +91,7 @@ export default function SalaryComponentsPage({
                 setComponentForm({
                     code: '',
                     name: '',
-                    type: 'ALLOWANCE_FIXED',
+                    type: componentTypes[0]?.value ?? 'ALLOWANCE',
                     is_taxable: true,
                     is_bpjs_tk_base: false,
                     is_bpjs_kes_base: false,

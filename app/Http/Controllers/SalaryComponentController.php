@@ -11,6 +11,7 @@ use App\Models\EmployeeSalaryComponent;
 use App\Models\SalaryComponent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -45,7 +46,7 @@ class SalaryComponentController extends Controller
         $validated = $request->validate([
             'code' => ['required', 'string', 'max:50', 'unique:salary_components,code'],
             'name' => ['required', 'string', 'max:150'],
-            'type' => ['required', 'string'],
+            'type' => ['required', Rule::enum(SalaryComponentType::class)],
             'is_taxable' => ['boolean'],
             'is_bpjs_tk_base' => ['boolean'],
             'is_bpjs_kes_base' => ['boolean'],
@@ -71,7 +72,7 @@ class SalaryComponentController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
-            'type' => ['required', 'string'],
+            'type' => ['required', Rule::enum(SalaryComponentType::class)],
             'is_taxable' => ['boolean'],
             'is_bpjs_tk_base' => ['boolean'],
             'is_bpjs_kes_base' => ['boolean'],
