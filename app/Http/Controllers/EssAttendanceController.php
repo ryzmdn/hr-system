@@ -8,7 +8,6 @@ use App\Enums\AttendanceType;
 use App\Models\AttendanceLog;
 use App\Models\AttendanceSummary;
 use App\Models\EmployeeRoster;
-use App\Models\ShiftSwapRequest;
 use App\Services\AttendanceService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -151,4 +150,3 @@ class EssAttendanceController extends Controller
         return back()->with('success', 'Presensi pulang berhasil direkam.');
     }
 }
-

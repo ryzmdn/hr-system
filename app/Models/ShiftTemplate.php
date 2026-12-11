@@ -38,4 +38,3 @@ class ShiftTemplate extends Model
         return $this->hasMany(EmployeeRoster::class);
     }
 }
-

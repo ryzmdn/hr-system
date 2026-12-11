@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use App\Enums\EmployeeStatus;
 use App\Enums\EmploymentStatus;
 use App\Enums\TaxPtkpStatus;
 use Illuminate\Foundation\Http\FormRequest;
@@ -49,4 +48,3 @@ class StoreEmployeeRequest extends FormRequest
         ];
     }
 }
-

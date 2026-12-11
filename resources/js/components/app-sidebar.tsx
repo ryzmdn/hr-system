@@ -201,7 +201,8 @@ const footerNavItems: NavItem[] = [
 export function AppSidebar() {
     const { auth } = usePage<PagePropsWithAuth>().props;
     const permissions = auth?.permissions || [];
-    const isSuperAdmin = Boolean(auth?.user?.is_super_admin) || permissions.includes('*');
+    const isSuperAdmin =
+        Boolean(auth?.user?.is_super_admin) || permissions.includes('*');
 
     const filteredNavItems = mainNavItems.filter((item) => {
         if (isSuperAdmin) {
@@ -210,7 +211,12 @@ export function AppSidebar() {
         if (item.permission && !permissions.includes(item.permission)) {
             return false;
         }
-        if (item.roles && !item.roles.some((r) => auth?.user?.roles?.some((ur) => ur.code === r))) {
+        if (
+            item.roles &&
+            !item.roles.some((r) =>
+                auth?.user?.roles?.some((ur) => ur.code === r),
+            )
+        ) {
             return false;
         }
         return true;

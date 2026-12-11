@@ -21,4 +21,3 @@ enum ApproverType: string
         };
     }
 }
-

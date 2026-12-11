@@ -53,4 +53,3 @@ class ApprovalTransaction extends Model
         return $this->morphTo();
     }
 }
-

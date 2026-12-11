@@ -8,7 +8,9 @@ export default function Register() {
             <Head title="Registrasi Ditutup" />
             <h1 className="text-xl font-bold">Pendaftaran Akun Internal</h1>
             <p className="text-sm text-muted-foreground">
-                Pendaftaran mandiri telah dinonaktifkan. Akun karyawan hanya dapat didaftarkan oleh Administrator melalui portal dashboard perusahaan.
+                Pendaftaran mandiri telah dinonaktifkan. Akun karyawan hanya
+                dapat didaftarkan oleh Administrator melalui portal dashboard
+                perusahaan.
             </p>
             <Button asChild className="mt-2">
                 <Link href={login()}>Kembali ke Halaman Login</Link>
@@ -19,5 +21,6 @@ export default function Register() {
 
 Register.layout = {
     title: 'Pendaftaran Akun Perusahaan',
-    description: 'Pendaftaran akun internal hanya dapat dilakukan oleh Administrator melalui dashboard.',
+    description:
+        'Pendaftaran akun internal hanya dapat dilakukan oleh Administrator melalui dashboard.',
 };

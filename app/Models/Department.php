@@ -53,4 +53,3 @@ class Department extends Model
         return $this->hasMany(Employee::class, 'current_department_id');
     }
 }
-

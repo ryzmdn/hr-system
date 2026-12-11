@@ -47,4 +47,3 @@ class OvertimeRequest extends Model
         return $this->morphOne(ApprovalTransaction::class, 'reference');
     }
 }
-

@@ -75,4 +75,3 @@ class Payslip extends Model
         return $this->belongsTo(Employee::class);
     }
 }
-

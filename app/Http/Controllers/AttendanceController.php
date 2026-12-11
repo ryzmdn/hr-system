@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\AttendanceStatus;
-use App\Enums\AttendanceType;
-use App\Models\AttendanceCorrection;
+use App\Enums\EmployeeStatus;
 use App\Models\AttendanceLog;
 use App\Models\AttendanceSummary;
 use App\Models\Branch;
@@ -66,7 +65,7 @@ class AttendanceController extends Controller
             'is_within_geofence' => $log->is_within_geofence,
             'verification_status' => $log->verification_status->value,
             'verification_label' => $log->verification_status->label(),
-            'selfie_url' => $log->selfie_path ? asset('storage/' . $log->selfie_path) : null,
+            'selfie_url' => $log->selfie_path ? asset('storage/'.$log->selfie_path) : null,
         ]);
 
         $branches = Branch::where('is_active', true)->select('id', 'name')->get();
@@ -87,7 +86,7 @@ class AttendanceController extends Controller
         $departmentId = $request->input('department_id');
 
         $employees = Employee::with(['branch', 'department'])
-            ->where('status', \App\Enums\EmployeeStatus::Active)
+            ->where('status', EmployeeStatus::Active)
             ->when($departmentId, fn ($q, $d) => $q->where('current_department_id', $d))
             ->get();
 
@@ -144,4 +143,3 @@ class AttendanceController extends Controller
         return back()->with('success', 'Jadwal shift berhasil diperbarui.');
     }
 }
-

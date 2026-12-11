@@ -67,4 +67,3 @@ class OffboardingRequest extends Model
         return $this->morphOne(ApprovalTransaction::class, 'reference');
     }
 }
-

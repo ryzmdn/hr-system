@@ -54,4 +54,3 @@ class SeveranceSettlement extends Model
         return $this->belongsTo(OffboardingRequest::class);
     }
 }
-

@@ -47,4 +47,3 @@ class ApprovalAction extends Model
         return $this->belongsTo(User::class, 'action_by_user_id');
     }
 }
-

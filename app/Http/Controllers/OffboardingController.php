@@ -12,7 +12,6 @@ use App\Models\ExperienceLetter;
 use App\Models\OffboardingRequest;
 use App\Services\OffboardingService;
 use App\Services\SeveranceCalculationService;
-use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -130,4 +129,3 @@ class OffboardingController extends Controller
         ]);
     }
 }
-

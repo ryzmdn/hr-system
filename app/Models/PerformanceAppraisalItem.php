@@ -39,4 +39,3 @@ class PerformanceAppraisalItem extends Model
         return $this->belongsTo(PerformanceAppraisal::class, 'performance_appraisal_id');
     }
 }
-

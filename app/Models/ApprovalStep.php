@@ -45,4 +45,3 @@ class ApprovalStep extends Model
         return $this->belongsTo(User::class, 'specific_user_id');
     }
 }
-

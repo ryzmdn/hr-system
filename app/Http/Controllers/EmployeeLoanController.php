@@ -53,7 +53,7 @@ class EmployeeLoanController extends Controller
         $totalAmount = (float) $validated['total_amount'];
         $months = (int) $validated['installment_months'];
         $monthlyAmount = round($totalAmount / $months, 2);
-        $loanNumber = 'LN-' . Carbon::now()->format('Ymd') . '-' . strtoupper(substr(uniqid(), -4));
+        $loanNumber = 'LN-'.Carbon::now()->format('Ymd').'-'.strtoupper(substr(uniqid(), -4));
 
         DB::transaction(function () use ($validated, $totalAmount, $months, $monthlyAmount, $loanNumber, $request): void {
             $loan = EmployeeLoan::create([

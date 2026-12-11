@@ -35,4 +35,3 @@ class EmployeeSalaryComponent extends Model
         return $this->belongsTo(SalaryComponent::class, 'salary_component_id');
     }
 }
-

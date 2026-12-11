@@ -50,7 +50,7 @@ class ReimbursementService
                 throw new \InvalidArgumentException('Nominal klaim melebihi sisa plafon tahunan Anda.');
             }
 
-            $claimNumber = 'CLM-' . Carbon::now()->format('Ym') . '-' . strtoupper(Str::random(6));
+            $claimNumber = 'CLM-'.Carbon::now()->format('Ym').'-'.strtoupper(Str::random(6));
 
             $receiptPath = null;
             if ($receiptFile !== null) {
@@ -106,4 +106,3 @@ class ReimbursementService
         return $request->fresh();
     }
 }
-

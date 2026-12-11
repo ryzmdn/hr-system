@@ -40,4 +40,3 @@ class JobGrade extends Model
         return $this->hasMany(JobPosition::class);
     }
 }
-

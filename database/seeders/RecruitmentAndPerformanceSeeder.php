@@ -21,7 +21,6 @@ use App\Models\RecruitmentCandidate;
 use App\Models\RecruitmentJobPosting;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class RecruitmentAndPerformanceSeeder extends Seeder
 {
@@ -97,7 +96,7 @@ class RecruitmentAndPerformanceSeeder extends Seeder
                 'job_posting_id' => $postingDevOps->id,
                 'name' => 'Kevin Sanjaya, S.Kom',
                 'phone_number' => '081211112222',
-                'portfolio_url' => 'https:' . chr(47) . chr(47) . 'github.com/kevinsanjaya',
+                'portfolio_url' => 'https:'.chr(47).chr(47).'github.com/kevinsanjaya',
                 'stage' => CandidateStage::Offering,
                 'rating' => 5,
                 'expected_salary' => 24000000.0,
@@ -112,7 +111,7 @@ class RecruitmentAndPerformanceSeeder extends Seeder
                 'job_posting_id' => $postingFrontend->id,
                 'name' => 'Amanda Putri, S.Ds',
                 'phone_number' => '081233334444',
-                'portfolio_url' => 'https:' . chr(47) . chr(47) . 'amandaputri.design',
+                'portfolio_url' => 'https:'.chr(47).chr(47).'amandaputri.design',
                 'stage' => CandidateStage::TechnicalTest,
                 'rating' => 5,
                 'expected_salary' => 19000000.0,
@@ -127,7 +126,7 @@ class RecruitmentAndPerformanceSeeder extends Seeder
                 'job_posting_id' => $postingDevOps->id,
                 'name' => 'Fajar Pratama',
                 'phone_number' => '081255556666',
-                'portfolio_url' => 'https:' . chr(47) . chr(47) . 'linkedin.com/in/fajarpratama',
+                'portfolio_url' => 'https:'.chr(47).chr(47).'linkedin.com/in/fajarpratama',
                 'stage' => CandidateStage::Interview,
                 'rating' => 4,
                 'expected_salary' => 20000000.0,
@@ -157,7 +156,7 @@ class RecruitmentAndPerformanceSeeder extends Seeder
                 'job_posting_id' => $postingFrontend->id,
                 'name' => 'Rizki Firmansyah, S.Kom',
                 'phone_number' => '081288889999',
-                'portfolio_url' => 'https:' . chr(47) . chr(47) . 'github.com/rizkifirmansyah',
+                'portfolio_url' => 'https:'.chr(47).chr(47).'github.com/rizkifirmansyah',
                 'stage' => CandidateStage::Hired,
                 'rating' => 5,
                 'expected_salary' => 18000000.0,

@@ -29,7 +29,9 @@ export default function Login({ status, canResetPassword }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email, NIK, atau No. Telepon</Label>
+                                <Label htmlFor="email">
+                                    Email, NIK, atau No. Telepon
+                                </Label>
                                 <Input
                                     id="email"
                                     type="text"
@@ -102,5 +104,6 @@ export default function Login({ status, canResetPassword }: Props) {
 
 Login.layout = {
     title: 'Masuk ke Sistem HRIS',
-    description: 'Silakan masuk menggunakan Email, NIK / ID Karyawan, atau Nomor Telepon terdaftar.',
+    description:
+        'Silakan masuk menggunakan Email, NIK / ID Karyawan, atau Nomor Telepon terdaftar.',
 };

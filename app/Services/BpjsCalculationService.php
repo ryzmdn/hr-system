@@ -7,6 +7,7 @@ namespace App\Services;
 class BpjsCalculationService
 {
     public const JP_MAX_SALARY_CAP = 10042300.0;
+
     public const KES_MAX_SALARY_CAP = 12000000.0;
 
     public function calculate(float $baseSalary, float $jkkRate = 0.0024): array

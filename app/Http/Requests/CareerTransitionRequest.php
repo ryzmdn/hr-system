@@ -29,4 +29,3 @@ class CareerTransitionRequest extends FormRequest
         ];
     }
 }
-

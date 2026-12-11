@@ -19,4 +19,3 @@ enum VerificationStatus: string
         };
     }
 }
-

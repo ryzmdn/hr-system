@@ -44,4 +44,3 @@ class JobPosition extends Model
         return $this->hasMany(Employee::class, 'current_position_id');
     }
 }
-

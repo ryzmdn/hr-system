@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\ApprovalModule;
+use App\Enums\AttendanceStatus;
+use App\Models\AttendanceSummary;
 use App\Models\Employee;
 use App\Models\LeaveBalance;
 use App\Models\LeaveRequest;
@@ -120,12 +122,11 @@ class LeaveManagementService
             $start = Carbon::parse($leaveRequest->start_date);
             $end = Carbon::parse($leaveRequest->end_date);
             for ($d = $start->copy(); $d->lte($end); $d->addDay()) {
-                \App\Models\AttendanceSummary::updateOrCreate(
+                AttendanceSummary::updateOrCreate(
                     ['employee_id' => $leaveRequest->employee_id, 'date' => $d->toDateString()],
-                    ['status' => \App\Enums\AttendanceStatus::Leave, 'notes' => "Cuti: {$leaveRequest->leaveType->name}"],
+                    ['status' => AttendanceStatus::Leave, 'notes' => "Cuti: {$leaveRequest->leaveType->name}"],
                 );
             }
         });
     }
 }
-

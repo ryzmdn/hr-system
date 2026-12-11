@@ -23,4 +23,3 @@ enum CareerChangeType: string
         };
     }
 }
-

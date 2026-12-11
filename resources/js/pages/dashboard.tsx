@@ -1,10 +1,27 @@
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, CartesianGrid } from 'recharts';
+import {
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
+} from '@/components/ui/chart';
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    ResponsiveContainer,
+    CartesianGrid,
+} from 'recharts';
 import {
     Users,
     Building2,
@@ -193,33 +210,51 @@ const roleLabelMap: Record<string, string> = {
     employee: 'Employee (ESS)',
 };
 
-export default function Dashboard({ active_role, available_roles, metrics }: DashboardProps) {
+export default function Dashboard({
+    active_role,
+    available_roles,
+    metrics,
+}: DashboardProps) {
     const handleSwitchRole = (role: string) => {
-        router.get('/dashboard', { role }, { preserveState: true, preserveScroll: true });
+        router.get(
+            '/dashboard',
+            { role },
+            { preserveState: true, preserveScroll: true },
+        );
     };
 
     return (
         <AppLayout breadcrumbs={[{ title: 'Dashboard', href: '/dashboard' }]}>
-            <Head title={`Dashboard - ${roleLabelMap[active_role] ?? active_role}`} />
+            <Head
+                title={`Dashboard - ${roleLabelMap[active_role] ?? active_role}`}
+            />
 
             <div className="flex flex-col gap-6 p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b pb-4">
+                <div className="flex flex-col gap-4 border-b pb-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight">
-                            Dashboard Ringkasan {roleLabelMap[active_role] ?? active_role}
+                            Dashboard Ringkasan{' '}
+                            {roleLabelMap[active_role] ?? active_role}
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            Ringkasan performa terintegrasi, operasional, dan analitik real-time.
+                            Ringkasan performa terintegrasi, operasional, dan
+                            analitik real-time.
                         </p>
                     </div>
 
                     {available_roles.length > 1 && (
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-medium text-muted-foreground">Tampilan Peran:</span>
+                            <span className="text-xs font-medium text-muted-foreground">
+                                Tampilan Peran:
+                            </span>
                             {available_roles.map((role) => (
                                 <Button
                                     key={role}
-                                    variant={role === active_role ? 'default' : 'outline'}
+                                    variant={
+                                        role === active_role
+                                            ? 'default'
+                                            : 'outline'
+                                    }
                                     size="sm"
                                     onClick={() => handleSwitchRole(role)}
                                     className="h-8 text-xs font-semibold"
@@ -238,7 +273,9 @@ export default function Dashboard({ active_role, available_roles, metrics }: Das
                     <HrAdminView metrics={metrics as HrAdminMetrics} />
                 )}
                 {active_role === 'finance_admin' && (
-                    <FinanceAdminView metrics={metrics as FinanceAdminMetrics} />
+                    <FinanceAdminView
+                        metrics={metrics as FinanceAdminMetrics}
+                    />
                 )}
                 {active_role === 'dept_manager' && (
                     <DeptManagerView metrics={metrics as DeptManagerMetrics} />
@@ -263,47 +300,70 @@ function SuperAdminView({ metrics }: { metrics: SuperAdminMetrics }) {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Total Karyawan Aktif</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Total Karyawan Aktif
+                        </CardTitle>
                         <Users className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.active_employees}</div>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.active_employees}
+                        </div>
                         <p className="text-xs text-muted-foreground">
-                            Tersebar di {metrics.summary.total_branches} cabang & {metrics.summary.total_departments} departemen
+                            Tersebar di {metrics.summary.total_branches} cabang
+                            & {metrics.summary.total_departments} departemen
                         </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Presensi Hari Ini</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Presensi Hari Ini
+                        </CardTitle>
                         <CalendarCheck2 className="h-4 w-4 text-emerald-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.today_attendance_rate}%</div>
-                        <p className="text-xs text-muted-foreground">Tingkat kehadiran on-time & valid</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.today_attendance_rate}%
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Tingkat kehadiran on-time & valid
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Payroll Terakhir</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Payroll Terakhir
+                        </CardTitle>
                         <DollarSign className="h-4 w-4 text-blue-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{formatRupiah(metrics.summary.latest_payroll_net)}</div>
-                        <p className="text-xs text-muted-foreground">Total THP terdisbursi periode mutakhir</p>
+                        <div className="text-2xl font-bold">
+                            {formatRupiah(metrics.summary.latest_payroll_net)}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Total THP terdisbursi periode mutakhir
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Pusat Antrian Approval</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Pusat Antrian Approval
+                        </CardTitle>
                         <FileCheck2 className="h-4 w-4 text-amber-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.pending_approvals}</div>
-                        <p className="text-xs text-muted-foreground">Menunggu validasi lintas departemen</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.pending_approvals}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Menunggu validasi lintas departemen
+                        </p>
                     </CardContent>
                 </Card>
             </div>
@@ -312,17 +372,44 @@ function SuperAdminView({ metrics }: { metrics: SuperAdminMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Tren Kehadiran 7 Hari Terakhir</CardTitle>
-                        <CardDescription>Persentase kehadiran seluruh karyawan aktif enterprise</CardDescription>
+                        <CardDescription>
+                            Persentase kehadiran seluruh karyawan aktif
+                            enterprise
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[260px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[260px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.attendance_trend}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} domain={[0, 100]} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="hadir" fill="var(--color-hadir)" radius={[4, 4, 0, 0]} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                        domain={[0, 100]}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="hadir"
+                                        fill="var(--color-hadir)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -331,18 +418,47 @@ function SuperAdminView({ metrics }: { metrics: SuperAdminMetrics }) {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Distribusi Karyawan per Departemen</CardTitle>
-                        <CardDescription>Penyebaran headcount pada unit kerja utama</CardDescription>
+                        <CardTitle>
+                            Distribusi Karyawan per Departemen
+                        </CardTitle>
+                        <CardDescription>
+                            Penyebaran headcount pada unit kerja utama
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[260px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[260px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={metrics.headcount_by_department}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={11} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
+                                <BarChart
+                                    data={metrics.headcount_by_department}
+                                >
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={11}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="count"
+                                        fill="var(--color-count)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -352,23 +468,38 @@ function SuperAdminView({ metrics }: { metrics: SuperAdminMetrics }) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Aktivitas Audit Keamanan & Akses Terakhir</CardTitle>
-                    <CardDescription>Jejak audit otomatis sistem untuk compliance enterprise</CardDescription>
+                    <CardTitle>
+                        Aktivitas Audit Keamanan & Akses Terakhir
+                    </CardTitle>
+                    <CardDescription>
+                        Jejak audit otomatis sistem untuk compliance enterprise
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="space-y-3">
                         {metrics.recent_audit_logs.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">Belum ada catatan audit mutakhir.</p>
+                            <p className="text-sm text-muted-foreground">
+                                Belum ada catatan audit mutakhir.
+                            </p>
                         ) : (
                             metrics.recent_audit_logs.map((log) => (
-                                <div key={log.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                <div
+                                    key={log.id}
+                                    className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                >
                                     <div className="space-y-0.5">
-                                        <p className="text-sm font-semibold">{log.user_name}</p>
+                                        <p className="text-sm font-semibold">
+                                            {log.user_name}
+                                        </p>
                                         <p className="text-xs text-muted-foreground">
-                                            {log.action} &bull; Modul: {log.module}
+                                            {log.action} &bull; Modul:{' '}
+                                            {log.module}
                                         </p>
                                     </div>
-                                    <Badge variant="outline" className="text-xs font-mono">
+                                    <Badge
+                                        variant="outline"
+                                        className="font-mono text-xs"
+                                    >
                                         {log.created_at}
                                     </Badge>
                                 </div>
@@ -392,51 +523,73 @@ function HrAdminView({ metrics }: { metrics: HrAdminMetrics }) {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Headcount Aktif</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Headcount Aktif
+                        </CardTitle>
                         <Users className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.active_headcount}</div>
-                        <p className="text-xs text-muted-foreground">{metrics.summary.today_checked_in} sudah presensi hari ini</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.active_headcount}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            {metrics.summary.today_checked_in} sudah presensi
+                            hari ini
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Antrian Cuti & SPL</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Antrian Cuti & SPL
+                        </CardTitle>
                         <Clock className="h-4 w-4 text-amber-500" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">
-                            {metrics.summary.pending_leaves + metrics.summary.pending_overtimes}
+                            {metrics.summary.pending_leaves +
+                                metrics.summary.pending_overtimes}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            {metrics.summary.pending_leaves} Cuti &bull; {metrics.summary.pending_overtimes} Lembur
+                            {metrics.summary.pending_leaves} Cuti &bull;{' '}
+                            {metrics.summary.pending_overtimes} Lembur
                         </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Rekrutmen & ATS</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Rekrutmen & ATS
+                        </CardTitle>
                         <Briefcase className="h-4 w-4 text-blue-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.active_candidates}</div>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.active_candidates}
+                        </div>
                         <p className="text-xs text-muted-foreground">
-                            Pelamar dalam pipeline ({metrics.summary.open_jobs} lowongan terbuka)
+                            Pelamar dalam pipeline ({metrics.summary.open_jobs}{' '}
+                            lowongan terbuka)
                         </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Offboarding Aktif</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Offboarding Aktif
+                        </CardTitle>
                         <AlertCircle className="h-4 w-4 text-rose-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.active_offboardings}</div>
-                        <p className="text-xs text-muted-foreground">Karyawan dalam proses clearance PP 35/2021</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.active_offboardings}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Karyawan dalam proses clearance PP 35/2021
+                        </p>
                     </CardContent>
                 </Card>
             </div>
@@ -444,18 +597,45 @@ function HrAdminView({ metrics }: { metrics: HrAdminMetrics }) {
             <div className="grid gap-6 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Status Hubungan Kerja (PKWT / PKWTT)</CardTitle>
-                        <CardDescription>Komposisi status perjanjian ketenagakerjaan</CardDescription>
+                        <CardTitle>
+                            Status Hubungan Kerja (PKWT / PKWTT)
+                        </CardTitle>
+                        <CardDescription>
+                            Komposisi status perjanjian ketenagakerjaan
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.employment_status}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="count"
+                                        fill="var(--color-count)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -465,17 +645,42 @@ function HrAdminView({ metrics }: { metrics: HrAdminMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Pipeline Seleksi Pelamar (ATS)</CardTitle>
-                        <CardDescription>Distribusi kandidat di berbagai tahapan rekrutmen</CardDescription>
+                        <CardDescription>
+                            Distribusi kandidat di berbagai tahapan rekrutmen
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.recruitment_pipeline}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={11} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={11}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="count"
+                                        fill="var(--color-count)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -486,22 +691,39 @@ function HrAdminView({ metrics }: { metrics: HrAdminMetrics }) {
             <div className="grid gap-6 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Pengajuan Cuti Menunggu Verifikasi</CardTitle>
-                        <CardDescription>Permohonan cuti yang belum diselesaikan</CardDescription>
+                        <CardTitle>
+                            Pengajuan Cuti Menunggu Verifikasi
+                        </CardTitle>
+                        <CardDescription>
+                            Permohonan cuti yang belum diselesaikan
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.pending_leaves_list.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Tidak ada permohonan cuti tertunda.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Tidak ada permohonan cuti tertunda.
+                                </p>
                             ) : (
                                 metrics.pending_leaves_list.map((item) => (
-                                    <div key={item.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={item.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{item.employee_name}</p>
-                                            <p className="text-xs text-muted-foreground">{item.leave_type}</p>
+                                            <p className="text-sm font-semibold">
+                                                {item.employee_name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {item.leave_type}
+                                            </p>
                                         </div>
-                                        <Badge variant="secondary" className="text-xs">
-                                            {item.start_date} s/d {item.end_date}
+                                        <Badge
+                                            variant="secondary"
+                                            className="text-xs"
+                                        >
+                                            {item.start_date} s/d{' '}
+                                            {item.end_date}
                                         </Badge>
                                     </div>
                                 ))
@@ -512,21 +734,37 @@ function HrAdminView({ metrics }: { metrics: HrAdminMetrics }) {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Pengajuan SPL Lembur Menunggu Verifikasi</CardTitle>
-                        <CardDescription>Permohonan surat perintah lembur</CardDescription>
+                        <CardTitle>
+                            Pengajuan SPL Lembur Menunggu Verifikasi
+                        </CardTitle>
+                        <CardDescription>
+                            Permohonan surat perintah lembur
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.pending_overtimes_list.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Tidak ada pengajuan lembur tertunda.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Tidak ada pengajuan lembur tertunda.
+                                </p>
                             ) : (
                                 metrics.pending_overtimes_list.map((item) => (
-                                    <div key={item.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={item.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{item.employee_name}</p>
-                                            <p className="text-xs text-muted-foreground">{item.date}</p>
+                                            <p className="text-sm font-semibold">
+                                                {item.employee_name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {item.date}
+                                            </p>
                                         </div>
-                                        <Badge variant="secondary" className="text-xs">
+                                        <Badge
+                                            variant="secondary"
+                                            className="text-xs"
+                                        >
                                             {item.hours} Jam
                                         </Badge>
                                     </div>
@@ -550,49 +788,75 @@ function FinanceAdminView({ metrics }: { metrics: FinanceAdminMetrics }) {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Beban Gaji Bersih</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Beban Gaji Bersih
+                        </CardTitle>
                         <DollarSign className="h-4 w-4 text-emerald-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{formatRupiah(metrics.summary.latest_payroll_net)}</div>
-                        <p className="text-xs text-muted-foreground">Disbursement payroll periode mutakhir</p>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">PPh 21 TER</CardTitle>
-                        <Receipt className="h-4 w-4 text-blue-500" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{formatRupiah(metrics.summary.latest_pph21_total)}</div>
-                        <p className="text-xs text-muted-foreground">Total pemotongan pajak PP 58/2023</p>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Kontribusi BPJS</CardTitle>
-                        <Layers className="h-4 w-4 text-amber-500" />
-                    </CardHeader>
-                    <CardContent>
                         <div className="text-2xl font-bold">
-                            {formatRupiah(metrics.summary.latest_bpjs_company + metrics.summary.latest_bpjs_employee)}
+                            {formatRupiah(metrics.summary.latest_payroll_net)}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Perusahaan: {formatRupiah(metrics.summary.latest_bpjs_company)}
+                            Disbursement payroll periode mutakhir
                         </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Klaim Reimbursement Menunggu</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            PPh 21 TER
+                        </CardTitle>
+                        <Receipt className="h-4 w-4 text-blue-500" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">
+                            {formatRupiah(metrics.summary.latest_pph21_total)}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Total pemotongan pajak PP 58/2023
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Kontribusi BPJS
+                        </CardTitle>
+                        <Layers className="h-4 w-4 text-amber-500" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">
+                            {formatRupiah(
+                                metrics.summary.latest_bpjs_company +
+                                    metrics.summary.latest_bpjs_employee,
+                            )}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Perusahaan:{' '}
+                            {formatRupiah(metrics.summary.latest_bpjs_company)}
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Klaim Reimbursement Menunggu
+                        </CardTitle>
                         <FileText className="h-4 w-4 text-purple-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{formatRupiah(metrics.summary.pending_claims_amount)}</div>
-                        <p className="text-xs text-muted-foreground">Total permohonan klaim menunggu approval</p>
+                        <div className="text-2xl font-bold">
+                            {formatRupiah(
+                                metrics.summary.pending_claims_amount,
+                            )}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Total permohonan klaim menunggu approval
+                        </p>
                     </CardContent>
                 </Card>
             </div>
@@ -601,23 +865,45 @@ function FinanceAdminView({ metrics }: { metrics: FinanceAdminMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Struktur Pembebanan Biaya Gaji</CardTitle>
-                        <CardDescription>Komposisi gaji pokok, tunjangan, dan lembur</CardDescription>
+                        <CardDescription>
+                            Komposisi gaji pokok, tunjangan, dan lembur
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.payroll_breakdown}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
                                     <YAxis
                                         stroke="#888888"
                                         fontSize={11}
                                         tickLine={false}
                                         axisLine={false}
-                                        tickFormatter={(val) => `${(val / 1000000).toFixed(0)}M`}
+                                        tickFormatter={(val) =>
+                                            `${(val / 1000000).toFixed(0)}M`
+                                        }
                                     />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="amount" fill="var(--color-amount)" radius={[4, 4, 0, 0]} />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="amount"
+                                        fill="var(--color-amount)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -627,23 +913,45 @@ function FinanceAdminView({ metrics }: { metrics: FinanceAdminMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Penyaluran Klaim Reimbursement</CardTitle>
-                        <CardDescription>Distribusi klaim berdasarkan kategori benefit</CardDescription>
+                        <CardDescription>
+                            Distribusi klaim berdasarkan kategori benefit
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.claims_by_category}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
                                     <YAxis
                                         stroke="#888888"
                                         fontSize={11}
                                         tickLine={false}
                                         axisLine={false}
-                                        tickFormatter={(val) => `${(val / 1000000).toFixed(0)}M`}
+                                        tickFormatter={(val) =>
+                                            `${(val / 1000000).toFixed(0)}M`
+                                        }
                                     />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="amount" fill="var(--color-amount)" radius={[4, 4, 0, 0]} />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="amount"
+                                        fill="var(--color-amount)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -654,22 +962,37 @@ function FinanceAdminView({ metrics }: { metrics: FinanceAdminMetrics }) {
             <div className="grid gap-6 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Klaim Menunggu Verifikasi Finansial</CardTitle>
-                        <CardDescription>Daftar tagihan reimbursement yang belum dicairkan</CardDescription>
+                        <CardTitle>
+                            Klaim Menunggu Verifikasi Finansial
+                        </CardTitle>
+                        <CardDescription>
+                            Daftar tagihan reimbursement yang belum dicairkan
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.pending_claims_list.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Tidak ada klaim tertunda.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Tidak ada klaim tertunda.
+                                </p>
                             ) : (
                                 metrics.pending_claims_list.map((c) => (
-                                    <div key={c.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={c.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{c.employee_name}</p>
-                                            <p className="text-xs text-muted-foreground">{c.category} &bull; {c.date}</p>
+                                            <p className="text-sm font-semibold">
+                                                {c.employee_name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {c.category} &bull; {c.date}
+                                            </p>
                                         </div>
                                         <div className="text-right">
-                                            <p className="text-sm font-bold">{formatRupiah(c.amount)}</p>
+                                            <p className="text-sm font-bold">
+                                                {formatRupiah(c.amount)}
+                                            </p>
                                         </div>
                                     </div>
                                 ))
@@ -680,25 +1003,43 @@ function FinanceAdminView({ metrics }: { metrics: FinanceAdminMetrics }) {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Pinjaman Karyawan Berjalan (Kasbon)</CardTitle>
-                        <CardDescription>Saldo pemotongan angsuran payroll aktif</CardDescription>
+                        <CardTitle>
+                            Pinjaman Karyawan Berjalan (Kasbon)
+                        </CardTitle>
+                        <CardDescription>
+                            Saldo pemotongan angsuran payroll aktif
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.active_loans_list.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Tidak ada kasbon berjalan.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Tidak ada kasbon berjalan.
+                                </p>
                             ) : (
                                 metrics.active_loans_list.map((l) => (
-                                    <div key={l.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={l.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{l.employee_name}</p>
+                                            <p className="text-sm font-semibold">
+                                                {l.employee_name}
+                                            </p>
                                             <p className="text-xs text-muted-foreground">
-                                                Cicilan: {formatRupiah(l.monthly_deduction)}/bln
+                                                Cicilan:{' '}
+                                                {formatRupiah(
+                                                    l.monthly_deduction,
+                                                )}
+                                                /bln
                                             </p>
                                         </div>
                                         <div className="text-right">
                                             <p className="text-sm font-bold text-amber-500">
-                                                Sisa: {formatRupiah(l.remaining_balance)}
+                                                Sisa:{' '}
+                                                {formatRupiah(
+                                                    l.remaining_balance,
+                                                )}
                                             </p>
                                         </div>
                                     </div>
@@ -723,47 +1064,70 @@ function DeptManagerView({ metrics }: { metrics: DeptManagerMetrics }) {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Unit Departemen</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Unit Departemen
+                        </CardTitle>
                         <Building2 className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.department_name}</div>
-                        <p className="text-xs text-muted-foreground">{metrics.summary.team_size} Total Anggota Tim</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.department_name}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            {metrics.summary.team_size} Total Anggota Tim
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Kehadiran Tim Hari Ini</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Kehadiran Tim Hari Ini
+                        </CardTitle>
                         <UserCheck className="h-4 w-4 text-emerald-500" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">
-                            {metrics.summary.team_present_today} / {metrics.summary.team_size}
+                            {metrics.summary.team_present_today} /{' '}
+                            {metrics.summary.team_size}
                         </div>
-                        <p className="text-xs text-muted-foreground">Karyawan telah melakukan check-in</p>
+                        <p className="text-xs text-muted-foreground">
+                            Karyawan telah melakukan check-in
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Antrian Persetujuan</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Antrian Persetujuan
+                        </CardTitle>
                         <Clock className="h-4 w-4 text-amber-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.pending_approvals_count}</div>
-                        <p className="text-xs text-muted-foreground">Menunggu persetujuan Anda</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.pending_approvals_count}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Menunggu persetujuan Anda
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Rata-rata KPI Tim</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Rata-rata KPI Tim
+                        </CardTitle>
                         <Award className="h-4 w-4 text-blue-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.team_avg_kpi} / 100</div>
-                        <p className="text-xs text-muted-foreground">Skor evaluasi performa kuartal ini</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.team_avg_kpi} / 100
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Skor evaluasi performa kuartal ini
+                        </p>
                     </CardContent>
                 </Card>
             </div>
@@ -772,17 +1136,42 @@ function DeptManagerView({ metrics }: { metrics: DeptManagerMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Kehadiran Tim Mingguan</CardTitle>
-                        <CardDescription>Jumlah anggota tim yang hadir per hari</CardDescription>
+                        <CardDescription>
+                            Jumlah anggota tim yang hadir per hari
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.team_attendance_weekly}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="hadir" fill="var(--color-hadir)" radius={[4, 4, 0, 0]} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="hadir"
+                                        fill="var(--color-hadir)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -792,17 +1181,42 @@ function DeptManagerView({ metrics }: { metrics: DeptManagerMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Distribusi Grade Performa Tim</CardTitle>
-                        <CardDescription>Penyebaran capaian evaluasi KPI bawahan</CardDescription>
+                        <CardDescription>
+                            Penyebaran capaian evaluasi KPI bawahan
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.team_kpi_distribution}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="count"
+                                        fill="var(--color-count)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -813,23 +1227,39 @@ function DeptManagerView({ metrics }: { metrics: DeptManagerMetrics }) {
             <div className="grid gap-6 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Pengajuan Bawahan Menunggu Persetujuan</CardTitle>
-                        <CardDescription>Cuti, lembur, dan klaim yang membutuhkan tindak lanjut</CardDescription>
+                        <CardTitle>
+                            Pengajuan Bawahan Menunggu Persetujuan
+                        </CardTitle>
+                        <CardDescription>
+                            Cuti, lembur, dan klaim yang membutuhkan tindak
+                            lanjut
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.pending_approvals.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Tidak ada antrian persetujuan.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Tidak ada antrian persetujuan.
+                                </p>
                             ) : (
                                 metrics.pending_approvals.map((req) => (
-                                    <div key={req.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={req.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{req.employee_name}</p>
+                                            <p className="text-sm font-semibold">
+                                                {req.employee_name}
+                                            </p>
                                             <p className="text-xs text-muted-foreground">
-                                                Jenis: {req.type} &bull; {req.submitted_at}
+                                                Jenis: {req.type} &bull;{' '}
+                                                {req.submitted_at}
                                             </p>
                                         </div>
-                                        <Badge variant="outline" className="text-xs">
+                                        <Badge
+                                            variant="outline"
+                                            className="text-xs"
+                                        >
                                             Menunggu Review
                                         </Badge>
                                     </div>
@@ -842,17 +1272,29 @@ function DeptManagerView({ metrics }: { metrics: DeptManagerMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Anggota Tim Cuti Hari Ini</CardTitle>
-                        <CardDescription>Karyawan departemen yang sedang tidak bertugas</CardDescription>
+                        <CardDescription>
+                            Karyawan departemen yang sedang tidak bertugas
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.team_on_leave_today.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Semua anggota tim bertugas hari ini.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Semua anggota tim bertugas hari ini.
+                                </p>
                             ) : (
                                 metrics.team_on_leave_today.map((member) => (
-                                    <div key={member.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
-                                        <p className="text-sm font-medium">{member.employee_name}</p>
-                                        <Badge variant="secondary" className="text-xs">
+                                    <div
+                                        key={member.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
+                                        <p className="text-sm font-medium">
+                                            {member.employee_name}
+                                        </p>
+                                        <Badge
+                                            variant="secondary"
+                                            className="text-xs"
+                                        >
                                             {member.leave_type}
                                         </Badge>
                                     </div>
@@ -877,49 +1319,74 @@ function EmployeeView({ metrics }: { metrics: EmployeeMetrics }) {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Presensi Hari Ini</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Presensi Hari Ini
+                        </CardTitle>
                         <Clock className="h-4 w-4 text-emerald-500" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">
-                            {metrics.summary.today_clock_in ? metrics.summary.today_clock_in : 'Belum Masuk'}
+                            {metrics.summary.today_clock_in
+                                ? metrics.summary.today_clock_in
+                                : 'Belum Masuk'}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Pulang: {metrics.summary.today_clock_out ? metrics.summary.today_clock_out : '-'}
+                            Pulang:{' '}
+                            {metrics.summary.today_clock_out
+                                ? metrics.summary.today_clock_out
+                                : '-'}
                         </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Sisa Kuota Cuti Tahunan</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Sisa Kuota Cuti Tahunan
+                        </CardTitle>
                         <Calendar className="h-4 w-4 text-blue-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{metrics.summary.leave_balance} Hari</div>
-                        <p className="text-xs text-muted-foreground">Hak cuti tahun berjalan</p>
+                        <div className="text-2xl font-bold">
+                            {metrics.summary.leave_balance} Hari
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Hak cuti tahun berjalan
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Take-Home Pay Terakhir</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Take-Home Pay Terakhir
+                        </CardTitle>
                         <DollarSign className="h-4 w-4 text-emerald-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{formatRupiah(metrics.summary.latest_take_home_pay)}</div>
-                        <p className="text-xs text-muted-foreground">Gaji bersih setelah potongan PPh 21 & BPJS</p>
+                        <div className="text-2xl font-bold">
+                            {formatRupiah(metrics.summary.latest_take_home_pay)}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Gaji bersih setelah potongan PPh 21 & BPJS
+                        </p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Sisa Kasbon / Pinjaman</CardTitle>
+                        <CardTitle className="text-sm font-medium">
+                            Sisa Kasbon / Pinjaman
+                        </CardTitle>
                         <Receipt className="h-4 w-4 text-amber-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{formatRupiah(metrics.summary.active_loan_balance)}</div>
-                        <p className="text-xs text-muted-foreground">Saldo angsuran belum lunas</p>
+                        <div className="text-2xl font-bold">
+                            {formatRupiah(metrics.summary.active_loan_balance)}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Saldo angsuran belum lunas
+                        </p>
                     </CardContent>
                 </Card>
             </div>
@@ -928,17 +1395,42 @@ function EmployeeView({ metrics }: { metrics: EmployeeMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Ringkasan Aktivitas Bulanan</CardTitle>
-                        <CardDescription>Akumulasi kehadiran, lembur, dan cuti bulan berjalan</CardDescription>
+                        <CardDescription>
+                            Akumulasi kehadiran, lembur, dan cuti bulan berjalan
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.monthly_activity}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="hari" fill="var(--color-hari)" radius={[4, 4, 0, 0]} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <YAxis
+                                        stroke="#888888"
+                                        fontSize={12}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="hari"
+                                        fill="var(--color-hari)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -948,23 +1440,45 @@ function EmployeeView({ metrics }: { metrics: EmployeeMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Rincian Slip Gaji Terakhir</CardTitle>
-                        <CardDescription>Komponen penerimaan dan potongan gaji</CardDescription>
+                        <CardDescription>
+                            Komponen penerimaan dan potongan gaji
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="h-[250px] w-full"
+                        >
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={metrics.payslip_breakdown}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                    <XAxis dataKey="name" stroke="#888888" fontSize={11} tickLine={false} axisLine={false} />
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        vertical={false}
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        stroke="#888888"
+                                        fontSize={11}
+                                        tickLine={false}
+                                        axisLine={false}
+                                    />
                                     <YAxis
                                         stroke="#888888"
                                         fontSize={11}
                                         tickLine={false}
                                         axisLine={false}
-                                        tickFormatter={(val) => `${(val / 1000000).toFixed(1)}M`}
+                                        tickFormatter={(val) =>
+                                            `${(val / 1000000).toFixed(1)}M`
+                                        }
                                     />
-                                    <ChartTooltip content={<ChartTooltipContent />} />
-                                    <Bar dataKey="amount" fill="var(--color-amount)" radius={[4, 4, 0, 0]} />
+                                    <ChartTooltip
+                                        content={<ChartTooltipContent />}
+                                    />
+                                    <Bar
+                                        dataKey="amount"
+                                        fill="var(--color-amount)"
+                                        radius={[4, 4, 0, 0]}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
                         </ChartContainer>
@@ -976,26 +1490,38 @@ function EmployeeView({ metrics }: { metrics: EmployeeMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Riwayat Pengajuan Terakhir</CardTitle>
-                        <CardDescription>Status permohonan cuti, lembur, atau reimbursement Anda</CardDescription>
+                        <CardDescription>
+                            Status permohonan cuti, lembur, atau reimbursement
+                            Anda
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.recent_requests.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Belum ada pengajuan mutakhir.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Belum ada pengajuan mutakhir.
+                                </p>
                             ) : (
                                 metrics.recent_requests.map((req) => (
-                                    <div key={req.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={req.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{req.type}</p>
-                                            <p className="text-xs text-muted-foreground">{req.date}</p>
+                                            <p className="text-sm font-semibold">
+                                                {req.type}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {req.date}
+                                            </p>
                                         </div>
                                         <Badge
                                             variant={
                                                 req.status === 'APPROVED'
                                                     ? 'default'
                                                     : req.status === 'PENDING'
-                                                    ? 'secondary'
-                                                    : 'destructive'
+                                                      ? 'secondary'
+                                                      : 'destructive'
                                             }
                                             className="text-xs"
                                         >
@@ -1011,20 +1537,35 @@ function EmployeeView({ metrics }: { metrics: EmployeeMetrics }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Aset Perusahaan yang Dipinjam</CardTitle>
-                        <CardDescription>Inventaris dan perangkat kerja terdaftar atas nama Anda</CardDescription>
+                        <CardDescription>
+                            Inventaris dan perangkat kerja terdaftar atas nama
+                            Anda
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-3">
                             {metrics.assigned_assets.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">Tidak ada aset terdaftar.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Tidak ada aset terdaftar.
+                                </p>
                             ) : (
                                 metrics.assigned_assets.map((asset) => (
-                                    <div key={asset.id} className="flex items-center justify-between border-b pb-2 last:border-b-0">
+                                    <div
+                                        key={asset.id}
+                                        className="flex items-center justify-between border-b pb-2 last:border-b-0"
+                                    >
                                         <div>
-                                            <p className="text-sm font-semibold">{asset.name}</p>
-                                            <p className="text-xs text-muted-foreground">SN: {asset.serial}</p>
+                                            <p className="text-sm font-semibold">
+                                                {asset.name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                SN: {asset.serial}
+                                            </p>
                                         </div>
-                                        <Badge variant="outline" className="text-xs">
+                                        <Badge
+                                            variant="outline"
+                                            className="text-xs"
+                                        >
                                             {asset.assigned_date}
                                         </Badge>
                                     </div>

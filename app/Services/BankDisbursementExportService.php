@@ -10,14 +10,13 @@ use App\Models\PayrollRun;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class BankDisbursementExportService
 {
     public function generateBatchFile(PayrollRun $run, BankFormat $format, User $exportedBy): array
     {
         $payslips = $run->payslips()->with('employee')->get();
-        $batchReference = 'BATCH-' . $format->value . '-' . $run->id . '-' . Carbon::now()->format('YmdHis');
+        $batchReference = 'BATCH-'.$format->value.'-'.$run->id.'-'.Carbon::now()->format('YmdHis');
 
         $rows = [];
         $totalAmount = 0.0;
@@ -39,9 +38,9 @@ class BankDisbursementExportService
             if ($format === BankFormat::Bca) {
                 $rows[] = implode(',', [
                     $accountNumber,
-                    '"' . str_replace('"', '""', $accountHolder) . '"',
+                    '"'.str_replace('"', '""', $accountHolder).'"',
                     number_format($amount, 2, '.', ''),
-                    'PAYROLL-' . $employee->nik,
+                    'PAYROLL-'.$employee->nik,
                     'IDR',
                 ]);
             } elseif ($format === BankFormat::Mandiri) {
@@ -49,7 +48,7 @@ class BankDisbursementExportService
                     $accountNumber,
                     $accountHolder,
                     number_format($amount, 2, '.', ''),
-                    'Gaji Periode ' . $run->period->name,
+                    'Gaji Periode '.$run->period->name,
                     $employee->nik,
                 ]);
             } elseif ($format === BankFormat::Bni) {
@@ -72,7 +71,7 @@ class BankDisbursementExportService
         }
 
         $content = implode("\r\n", $rows);
-        $fileName = 'disbursements/' . $batchReference . '.csv';
+        $fileName = 'disbursements/'.$batchReference.'.csv';
         Storage::disk('local')->put($fileName, $content);
 
         $batch = BankDisbursementBatch::create([
@@ -87,9 +86,8 @@ class BankDisbursementExportService
 
         return [
             'batch' => $batch,
-            'filename' => $batchReference . '.csv',
+            'filename' => $batchReference.'.csv',
             'content' => $content,
         ];
     }
 }
-

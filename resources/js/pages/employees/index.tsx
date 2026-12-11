@@ -49,13 +49,21 @@ export default function EmployeeIndex({
     departments,
     canViewSensitive,
 }: Props) {
-    const { auth } = usePage<{ auth?: { user?: { role?: string }; permissions?: string[] } }>().props;
-    const isSuperAdmin = auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
-    const canCreateEmployee = isSuperAdmin || auth?.permissions?.includes('employee.create') || auth?.permissions?.includes('employee.manage');
+    const { auth } = usePage<{
+        auth?: { user?: { role?: string }; permissions?: string[] };
+    }>().props;
+    const isSuperAdmin =
+        auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
+    const canCreateEmployee =
+        isSuperAdmin ||
+        auth?.permissions?.includes('employee.create') ||
+        auth?.permissions?.includes('employee.manage');
 
     const [search, setSearch] = useState(filters.search || '');
     const [branchId, setBranchId] = useState(filters.branch_id || 'all');
-    const [departmentId, setDepartmentId] = useState(filters.department_id || 'all');
+    const [departmentId, setDepartmentId] = useState(
+        filters.department_id || 'all',
+    );
     const [status, setStatus] = useState(filters.status || 'all');
 
     const handleFilterChange = (params: Record<string, string>) => {
@@ -85,9 +93,17 @@ export default function EmployeeIndex({
     const getStatusBadge = (statusValue: string) => {
         switch (statusValue) {
             case 'ACTIVE':
-                return <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-400">Aktif</Badge>;
+                return (
+                    <Badge className="border-emerald-300 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+                        Aktif
+                    </Badge>
+                );
             case 'SUSPENDED':
-                return <Badge className="bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-400">Skorsing</Badge>;
+                return (
+                    <Badge className="border-amber-300 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">
+                        Skorsing
+                    </Badge>
+                );
             case 'RESIGNED':
                 return <Badge variant="secondary">Resign</Badge>;
             case 'TERMINATED':
@@ -113,7 +129,8 @@ export default function EmployeeIndex({
                             Direktori Master Karyawan
                         </h1>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                            Pusat data karyawan enterprise, riwayat penugasan, dan catatan kepatuhan ketenagakerjaan.
+                            Pusat data karyawan enterprise, riwayat penugasan,
+                            dan catatan kepatuhan ketenagakerjaan.
                         </p>
                     </div>
                     {canCreateEmployee && (
@@ -128,15 +145,18 @@ export default function EmployeeIndex({
 
                 <Card className="border-neutral-200 dark:border-neutral-800">
                     <CardHeader className="pb-3">
-                        <CardTitle className="text-sm font-medium flex items-center gap-2">
+                        <CardTitle className="flex items-center gap-2 text-sm font-medium">
                             <Filter className="size-4 text-neutral-500" />
                             Filter & Pencarian Karyawan
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-5">
+                        <form
+                            onSubmit={handleSearchSubmit}
+                            className="grid grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-5"
+                        >
                             <div className="relative lg:col-span-2">
-                                <Search className="absolute left-3 top-2.5 size-4 text-neutral-400" />
+                                <Search className="absolute top-2.5 left-3 size-4 text-neutral-400" />
                                 <Input
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
@@ -149,16 +169,23 @@ export default function EmployeeIndex({
                                 value={branchId}
                                 onValueChange={(val) => {
                                     setBranchId(val);
-                                    handleFilterChange({ branch_id: val === 'all' ? '' : val });
+                                    handleFilterChange({
+                                        branch_id: val === 'all' ? '' : val,
+                                    });
                                 }}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Semua Cabang" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="all">Semua Cabang</SelectItem>
+                                    <SelectItem value="all">
+                                        Semua Cabang
+                                    </SelectItem>
                                     {branches.map((b) => (
-                                        <SelectItem key={b.id} value={String(b.id)}>
+                                        <SelectItem
+                                            key={b.id}
+                                            value={String(b.id)}
+                                        >
                                             {b.name}
                                         </SelectItem>
                                     ))}
@@ -169,16 +196,23 @@ export default function EmployeeIndex({
                                 value={departmentId}
                                 onValueChange={(val) => {
                                     setDepartmentId(val);
-                                    handleFilterChange({ department_id: val === 'all' ? '' : val });
+                                    handleFilterChange({
+                                        department_id: val === 'all' ? '' : val,
+                                    });
                                 }}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Semua Divisi" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="all">Semua Divisi</SelectItem>
+                                    <SelectItem value="all">
+                                        Semua Divisi
+                                    </SelectItem>
                                     {departments.map((d) => (
-                                        <SelectItem key={d.id} value={String(d.id)}>
+                                        <SelectItem
+                                            key={d.id}
+                                            value={String(d.id)}
+                                        >
                                             {d.name}
                                         </SelectItem>
                                     ))}
@@ -189,49 +223,74 @@ export default function EmployeeIndex({
                                 value={status}
                                 onValueChange={(val) => {
                                     setStatus(val);
-                                    handleFilterChange({ status: val === 'all' ? '' : val });
+                                    handleFilterChange({
+                                        status: val === 'all' ? '' : val,
+                                    });
                                 }}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Semua Status" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="all">Semua Status</SelectItem>
-                                    <SelectItem value="ACTIVE">Aktif</SelectItem>
-                                    <SelectItem value="SUSPENDED">Skorsing</SelectItem>
-                                    <SelectItem value="RESIGNED">Resigned</SelectItem>
-                                    <SelectItem value="TERMINATED">Terminated</SelectItem>
+                                    <SelectItem value="all">
+                                        Semua Status
+                                    </SelectItem>
+                                    <SelectItem value="ACTIVE">
+                                        Aktif
+                                    </SelectItem>
+                                    <SelectItem value="SUSPENDED">
+                                        Skorsing
+                                    </SelectItem>
+                                    <SelectItem value="RESIGNED">
+                                        Resigned
+                                    </SelectItem>
+                                    <SelectItem value="TERMINATED">
+                                        Terminated
+                                    </SelectItem>
                                 </SelectContent>
                             </Select>
                         </form>
                     </CardContent>
                 </Card>
 
-                <Card className="border-neutral-200 overflow-hidden dark:border-neutral-800">
+                <Card className="overflow-hidden border-neutral-200 dark:border-neutral-800">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
-                            <thead className="bg-neutral-50/80 text-xs uppercase text-neutral-500 border-b border-neutral-200 dark:bg-neutral-900/80 dark:border-neutral-800">
+                            <thead className="border-b border-neutral-200 bg-neutral-50/80 text-xs text-neutral-500 uppercase dark:border-neutral-800 dark:bg-neutral-900/80">
                                 <tr>
                                     <th className="px-4 py-3">Karyawan</th>
-                                    <th className="px-4 py-3">Cabang & Divisi</th>
+                                    <th className="px-4 py-3">
+                                        Cabang & Divisi
+                                    </th>
                                     <th className="px-4 py-3">Jabatan</th>
-                                    <th className="px-4 py-3">Status Kontrak</th>
+                                    <th className="px-4 py-3">
+                                        Status Kontrak
+                                    </th>
                                     {canViewSensitive && (
-                                        <th className="px-4 py-3 text-right">Gaji Pokok Aktif</th>
+                                        <th className="px-4 py-3 text-right">
+                                            Gaji Pokok Aktif
+                                        </th>
                                     )}
-                                    <th className="px-4 py-3 text-center">Status</th>
-                                    <th className="px-4 py-3 text-center">Aksi</th>
+                                    <th className="px-4 py-3 text-center">
+                                        Status
+                                    </th>
+                                    <th className="px-4 py-3 text-center">
+                                        Aksi
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                                 {employees.data.length > 0 ? (
                                     employees.data.map((emp) => (
-                                        <tr key={emp.id} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/50 transition-colors">
+                                        <tr
+                                            key={emp.id}
+                                            className="transition-colors hover:bg-neutral-50/50 dark:hover:bg-neutral-900/50"
+                                        >
                                             <td className="px-4 py-3">
                                                 <div className="font-medium text-neutral-900 dark:text-neutral-100">
                                                     {emp.name}
                                                 </div>
-                                                <div className="flex items-center gap-2 text-xs text-neutral-500 font-mono">
+                                                <div className="flex items-center gap-2 font-mono text-xs text-neutral-500">
                                                     <span>{emp.nik}</span>
                                                     <span>•</span>
                                                     <span>{emp.email}</span>
@@ -242,7 +301,8 @@ export default function EmployeeIndex({
                                                     {emp.branch?.name || '-'}
                                                 </div>
                                                 <div className="text-neutral-500">
-                                                    {emp.department?.name || '-'}
+                                                    {emp.department?.name ||
+                                                        '-'}
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3 text-xs">
@@ -251,16 +311,24 @@ export default function EmployeeIndex({
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3 text-xs">
-                                                <Badge variant="outline" className="font-normal text-xs">
-                                                    {emp.employment_status_label}
+                                                <Badge
+                                                    variant="outline"
+                                                    className="text-xs font-normal"
+                                                >
+                                                    {
+                                                        emp.employment_status_label
+                                                    }
                                                 </Badge>
                                             </td>
                                             {canViewSensitive && (
-                                                <td className="px-4 py-3 text-xs text-right font-mono font-medium text-neutral-900 dark:text-neutral-100">
-                                                    {emp.effective_salary !== null ? (
+                                                <td className="px-4 py-3 text-right font-mono text-xs font-medium text-neutral-900 dark:text-neutral-100">
+                                                    {emp.effective_salary !==
+                                                    null ? (
                                                         `Rp ${emp.effective_salary.toLocaleString('id-ID')}`
                                                     ) : (
-                                                        <span className="text-neutral-400">-</span>
+                                                        <span className="text-neutral-400">
+                                                            -
+                                                        </span>
                                                     )}
                                                 </td>
                                             )}
@@ -268,8 +336,14 @@ export default function EmployeeIndex({
                                                 {getStatusBadge(emp.status)}
                                             </td>
                                             <td className="px-4 py-3 text-center">
-                                                <Link href={`/dashboard/employees/${emp.id}`}>
-                                                    <Button variant="ghost" size="sm" className="h-8 gap-1 text-xs">
+                                                <Link
+                                                    href={`/dashboard/employees/${emp.id}`}
+                                                >
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        className="h-8 gap-1 text-xs"
+                                                    >
                                                         <Eye className="size-3.5" />
                                                         Detail
                                                     </Button>
@@ -279,9 +353,15 @@ export default function EmployeeIndex({
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={canViewSensitive ? 7 : 6} className="px-4 py-12 text-center text-neutral-400">
-                                            <Users className="size-8 mx-auto mb-2 opacity-40" />
-                                            <p className="text-sm">Tidak ada data karyawan yang cocok dengan filter saat ini.</p>
+                                        <td
+                                            colSpan={canViewSensitive ? 7 : 6}
+                                            className="px-4 py-12 text-center text-neutral-400"
+                                        >
+                                            <Users className="mx-auto mb-2 size-8 opacity-40" />
+                                            <p className="text-sm">
+                                                Tidak ada data karyawan yang
+                                                cocok dengan filter saat ini.
+                                            </p>
                                         </td>
                                     </tr>
                                 )}
@@ -290,36 +370,70 @@ export default function EmployeeIndex({
                     </div>
 
                     {employees.total > employees.per_page && (
-                        <div className="flex items-center justify-between px-4 py-3 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-500">
+                        <div className="flex items-center justify-between border-t border-neutral-200 px-4 py-3 text-xs text-neutral-500 dark:border-neutral-800">
                             <div>
-                                Menampilkan {((employees.current_page - 1) * employees.per_page) + 1} - {Math.min(employees.current_page * employees.per_page, employees.total)} dari {employees.total} karyawan
+                                Menampilkan{' '}
+                                {(employees.current_page - 1) *
+                                    employees.per_page +
+                                    1}{' '}
+                                -{' '}
+                                {Math.min(
+                                    employees.current_page * employees.per_page,
+                                    employees.total,
+                                )}{' '}
+                                dari {employees.total} karyawan
                             </div>
                             <div className="flex items-center gap-1">
                                 {employees.prev_page_url ? (
-                                    <Link href={employees.prev_page_url} preserveState>
-                                        <Button variant="outline" size="sm" className="h-7 px-2">
+                                    <Link
+                                        href={employees.prev_page_url}
+                                        preserveState
+                                    >
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="h-7 px-2"
+                                        >
                                             <ChevronLeft className="size-3.5" />
                                             Prev
                                         </Button>
                                     </Link>
                                 ) : (
-                                    <Button variant="outline" size="sm" disabled className="h-7 px-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        disabled
+                                        className="h-7 px-2"
+                                    >
                                         <ChevronLeft className="size-3.5" />
                                         Prev
                                     </Button>
                                 )}
                                 <span className="px-2">
-                                    Halaman {employees.current_page} dari {employees.last_page}
+                                    Halaman {employees.current_page} dari{' '}
+                                    {employees.last_page}
                                 </span>
                                 {employees.next_page_url ? (
-                                    <Link href={employees.next_page_url} preserveState>
-                                        <Button variant="outline" size="sm" className="h-7 px-2">
+                                    <Link
+                                        href={employees.next_page_url}
+                                        preserveState
+                                    >
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="h-7 px-2"
+                                        >
                                             Next
                                             <ChevronRight className="size-3.5" />
                                         </Button>
                                     </Link>
                                 ) : (
-                                    <Button variant="outline" size="sm" disabled className="h-7 px-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        disabled
+                                        className="h-7 px-2"
+                                    >
                                         Next
                                         <ChevronRight className="size-3.5" />
                                     </Button>
@@ -332,4 +446,3 @@ export default function EmployeeIndex({
         </AppLayout>
     );
 }
-

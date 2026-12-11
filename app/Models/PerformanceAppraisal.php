@@ -54,4 +54,3 @@ class PerformanceAppraisal extends Model
         return $this->hasMany(PerformanceAppraisalItem::class);
     }
 }
-

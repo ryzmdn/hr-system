@@ -69,4 +69,3 @@ class PayslipController extends Controller
         ]);
     }
 }
-

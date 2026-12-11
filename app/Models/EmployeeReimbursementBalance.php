@@ -41,4 +41,3 @@ class EmployeeReimbursementBalance extends Model
         return $this->belongsTo(ReimbursementType::class, 'reimbursement_type_id');
     }
 }
-

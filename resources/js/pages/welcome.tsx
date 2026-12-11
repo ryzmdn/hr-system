@@ -107,7 +107,9 @@ export default function Welcome() {
                             <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
                                 <AppLogoIcon className="size-4 fill-current" />
                             </div>
-                            <span className="text-sm sm:text-base">{appName}</span>
+                            <span className="text-sm sm:text-base">
+                                {appName}
+                            </span>
                         </Link>
 
                         <nav className="flex items-center gap-3">
@@ -133,7 +135,10 @@ export default function Welcome() {
                 <main className="flex-1">
                     <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
                         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-                            <Badge variant="secondary" className="mb-5 font-normal">
+                            <Badge
+                                variant="secondary"
+                                className="mb-5 font-normal"
+                            >
                                 <Users className="mr-1.5 size-3.5" />
                                 Portal HR Internal
                             </Badge>
@@ -143,8 +148,9 @@ export default function Welcome() {
                             </h1>
 
                             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                                Absensi, cuti, slip gaji, hingga persetujuan—lebih cepat
-                                dan rapi untuk seluruh tim.
+                                Absensi, cuti, slip gaji, hingga
+                                persetujuan—lebih cepat dan rapi untuk seluruh
+                                tim.
                             </p>
 
                             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -167,8 +173,8 @@ export default function Welcome() {
 
                             {!auth.user && (
                                 <p className="mt-4 text-xs text-muted-foreground">
-                                    Khusus karyawan terdaftar. Belum punya akses? Hubungi
-                                    tim HR.
+                                    Khusus karyawan terdaftar. Belum punya
+                                    akses? Hubungi tim HR.
                                 </p>
                             )}
                         </div>
@@ -181,7 +187,8 @@ export default function Welcome() {
                                     Satu platform untuk kerja lebih fokus
                                 </h2>
                                 <p className="mt-1.5 text-sm text-muted-foreground">
-                                    Semua kebutuhan administrasi karyawan, dibuat ringkas.
+                                    Semua kebutuhan administrasi karyawan,
+                                    dibuat ringkas.
                                 </p>
                             </div>
 
@@ -218,8 +225,8 @@ export default function Welcome() {
                                     Mulai dalam hitungan menit
                                 </h2>
                                 <p className="mt-1.5 text-sm text-muted-foreground">
-                                    Akses aman dan langsung terhubung dengan data karyawan
-                                    Anda.
+                                    Akses aman dan langsung terhubung dengan
+                                    data karyawan Anda.
                                 </p>
                             </div>
 

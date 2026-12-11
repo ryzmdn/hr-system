@@ -364,12 +364,35 @@ export interface PayslipItem {
     loan_deduction: number;
     components_snapshot: {
         basic_salary: number;
-        allowances: Array<{ name: string; code: string; amount: number; is_taxable: boolean }>;
+        allowances: Array<{
+            name: string;
+            code: string;
+            amount: number;
+            is_taxable: boolean;
+        }>;
         overtime: { hours: number; rate_per_hour: number; amount: number };
-        bpjs_company: { jkk: number; jkm: number; jht: number; jp: number; kes: number; total: number };
+        bpjs_company: {
+            jkk: number;
+            jkm: number;
+            jht: number;
+            jp: number;
+            kes: number;
+            total: number;
+        };
         bpjs_employee: { jht: number; jp: number; kes: number; total: number };
-        tax_pph21: { method: string; ptkp: string; ter_category: string; rate: number; taxable_gross: number; tax_amount: number };
-        loan: { deduction: number; installment_id?: number | null; loan_id?: number | null };
+        tax_pph21: {
+            method: string;
+            ptkp: string;
+            ter_category: string;
+            rate: number;
+            taxable_gross: number;
+            tax_amount: number;
+        };
+        loan: {
+            deduction: number;
+            installment_id?: number | null;
+            loan_id?: number | null;
+        };
         other_deductions: Array<{ name: string; code: string; amount: number }>;
         gross_income: number;
         total_deductions: number;
@@ -698,6 +721,3 @@ export interface ExecutiveMetricsData {
         headcount: number;
     }>;
 }
-
-
-

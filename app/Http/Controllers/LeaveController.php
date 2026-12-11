@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\Employee;
 use App\Models\LeaveBalance;
 use App\Models\LeaveRequest;
 use App\Models\LeaveType;
@@ -106,4 +105,3 @@ class LeaveController extends Controller
         return back()->with('success', 'Permohonan cuti berhasil diajukan dan diteruskan ke atasan.');
     }
 }
-

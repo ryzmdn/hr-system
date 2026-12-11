@@ -42,4 +42,3 @@ class Role extends Model
         return $this->permissions->contains('code', $permissionCode);
     }
 }
-

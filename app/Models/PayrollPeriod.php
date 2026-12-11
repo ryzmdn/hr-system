@@ -36,4 +36,3 @@ class PayrollPeriod extends Model
         return $this->hasMany(PayrollRun::class);
     }
 }
-

@@ -6,18 +6,14 @@ namespace App\Services;
 
 use App\Enums\EmployeeStatus;
 use App\Enums\EmploymentStatus;
-use App\Models\AttendanceLog;
 use App\Models\AttendanceSummary;
 use App\Models\Branch;
 use App\Models\Company;
 use App\Models\Department;
 use App\Models\Employee;
-use App\Models\LeaveRequest;
 use App\Models\OvertimeRequest;
-use App\Models\PayrollRun;
 use App\Models\Payslip;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class ExecutiveAnalyticsService
 {
@@ -177,9 +173,9 @@ class ExecutiveAnalyticsService
 
         $rows = [];
         $rows[] = 'LAPORAN WAJIB LAPOR KETENAGAKERJAAN PERUSAHAAN (WLKP) - Undang-Undang No. 7 Tahun 1981';
-        $rows[] = 'Nama Perusahaan: ' . ($company?->name ?? 'PT Enterprise');
-        $rows[] = 'Alamat: ' . ($company?->address ?? '-');
-        $rows[] = 'Tanggal Cetak: ' . Carbon::now()->format('Y-m-d H:i:s');
+        $rows[] = 'Nama Perusahaan: '.($company?->name ?? 'PT Enterprise');
+        $rows[] = 'Alamat: '.($company?->address ?? '-');
+        $rows[] = 'Tanggal Cetak: '.Carbon::now()->format('Y-m-d H:i:s');
         $rows[] = '';
         $rows[] = implode(',', [
             'No',
@@ -199,13 +195,13 @@ class ExecutiveAnalyticsService
         foreach ($employees as $emp) {
             $rows[] = implode(',', [
                 $no++,
-                '"' . $emp->nik . '"',
-                '"' . str_replace('"', '""', $emp->name) . '"',
+                '"'.$emp->nik.'"',
+                '"'.str_replace('"', '""', $emp->name).'"',
                 $emp->gender,
                 $emp->employment_status->value,
-                '"' . ($emp->branch?->name ?? '-') . '"',
-                '"' . ($emp->department?->name ?? '-') . '"',
-                '"' . ($emp->position?->name ?? '-') . '"',
+                '"'.($emp->branch?->name ?? '-').'"',
+                '"'.($emp->department?->name ?? '-').'"',
+                '"'.($emp->position?->name ?? '-').'"',
                 $emp->join_date ? $emp->join_date->format('Y-m-d') : '-',
                 'TERDAFTAR',
                 'TERDAFTAR',

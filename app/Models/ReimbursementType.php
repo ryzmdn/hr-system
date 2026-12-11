@@ -39,4 +39,3 @@ class ReimbursementType extends Model
         return $this->hasMany(ReimbursementRequest::class);
     }
 }
-

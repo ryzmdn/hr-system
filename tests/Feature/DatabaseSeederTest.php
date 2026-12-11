@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Branch;
-use App\Models\Company;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\JobPosition;
@@ -50,4 +49,3 @@ class DatabaseSeederTest extends TestCase
         $this->assertGreaterThanOrEqual(2, PerformancePeriod::count());
     }
 }
-

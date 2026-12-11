@@ -27,4 +27,3 @@ enum CandidateStage: string
         };
     }
 }
-

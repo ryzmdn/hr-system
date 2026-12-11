@@ -45,20 +45,22 @@ export default function EssPayslipsPage({ employee, payslips }: Props) {
         >
             <Head title="Slip Gaji Saya (ESS)" />
 
-            <div className="flex flex-1 flex-col gap-6 p-6 max-w-5xl mx-auto w-full">
+            <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-6">
                 <div className="flex flex-col gap-2">
                     <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
                         Portal Slip Gaji Mandiri (ESS)
                     </h1>
                     <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                        Akses riwayat slip gaji resmi, rincian tunjangan, lembur, pemotongan PPh 21 TER, dan BPJS Anda.
+                        Akses riwayat slip gaji resmi, rincian tunjangan,
+                        lembur, pemotongan PPh 21 TER, dan BPJS Anda.
                     </p>
                 </div>
 
                 {!employee ? (
                     <Card>
                         <CardContent className="p-8 text-center text-sm text-neutral-500">
-                            Akun Anda belum ditautkan ke data master karyawan. Silakan hubungi divisi HR.
+                            Akun Anda belum ditautkan ke data master karyawan.
+                            Silakan hubungi divisi HR.
                         </CardContent>
                     </Card>
                 ) : (
@@ -73,10 +75,16 @@ export default function EssPayslipsPage({ employee, payslips }: Props) {
                                 </CardHeader>
                                 <CardContent>
                                     <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-                                        {payslips.length > 0 ? formatRupiah(payslips[0].take_home_pay) : 'Rp 0'}
+                                        {payslips.length > 0
+                                            ? formatRupiah(
+                                                  payslips[0].take_home_pay,
+                                              )
+                                            : 'Rp 0'}
                                     </div>
-                                    <p className="text-xs text-neutral-500 mt-1">
-                                        {payslips.length > 0 ? payslips[0].run?.period?.name : 'Belum ada slip terbit'}
+                                    <p className="mt-1 text-xs text-neutral-500">
+                                        {payslips.length > 0
+                                            ? payslips[0].run?.period?.name
+                                            : 'Belum ada slip terbit'}
                                     </p>
                                 </CardContent>
                             </Card>
@@ -92,7 +100,7 @@ export default function EssPayslipsPage({ employee, payslips }: Props) {
                                     <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                         {payslips.length} Dokumen
                                     </div>
-                                    <p className="text-xs text-neutral-500 mt-1">
+                                    <p className="mt-1 text-xs text-neutral-500">
                                         Tersedia untuk diunduh / cetak
                                     </p>
                                 </CardContent>
@@ -109,8 +117,9 @@ export default function EssPayslipsPage({ employee, payslips }: Props) {
                                     <div className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                                         {employee.bank_name ?? 'Bank'}
                                     </div>
-                                    <p className="text-xs text-neutral-500 mt-1 font-mono">
-                                        {employee.bank_account_number ?? 'Belum diisi'}
+                                    <p className="mt-1 font-mono text-xs text-neutral-500">
+                                        {employee.bank_account_number ??
+                                            'Belum diisi'}
                                     </p>
                                 </CardContent>
                             </Card>
@@ -122,48 +131,78 @@ export default function EssPayslipsPage({ employee, payslips }: Props) {
                                     Daftar Slip Gaji Resmi
                                 </CardTitle>
                                 <CardDescription>
-                                    Hanya slip gaji yang telah resmi dikunci dan diterbitkan oleh HR yang ditampilkan di sini.
+                                    Hanya slip gaji yang telah resmi dikunci dan
+                                    diterbitkan oleh HR yang ditampilkan di
+                                    sini.
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="p-0">
                                 {payslips.length === 0 ? (
                                     <div className="p-8 text-center text-sm text-neutral-500">
-                                        Belum ada slip gaji yang dipublikasikan untuk Anda saat ini.
+                                        Belum ada slip gaji yang dipublikasikan
+                                        untuk Anda saat ini.
                                     </div>
                                 ) : (
                                     <div className="divide-y">
                                         {payslips.map((slip) => (
                                             <div
                                                 key={slip.id}
-                                                className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between hover:bg-neutral-50 dark:hover:bg-neutral-900/50"
+                                                className="flex flex-col gap-4 p-5 hover:bg-neutral-50 sm:flex-row sm:items-center sm:justify-between dark:hover:bg-neutral-900/50"
                                             >
                                                 <div className="space-y-1">
                                                     <div className="flex items-center gap-2">
-                                                        <span className="font-semibold text-base text-neutral-900 dark:text-neutral-100">
-                                                            {slip.run?.period?.name}
+                                                        <span className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+                                                            {
+                                                                slip.run?.period
+                                                                    ?.name
+                                                            }
                                                         </span>
-                                                        <Badge variant="outline" className="text-xs text-emerald-600 border-emerald-300">
+                                                        <Badge
+                                                            variant="outline"
+                                                            className="border-emerald-300 text-xs text-emerald-600"
+                                                        >
                                                             Resmi Terbit
                                                         </Badge>
                                                     </div>
-                                                    <div className="text-xs text-neutral-500 flex flex-wrap gap-3">
-                                                        <span>Bruto: {formatRupiah(slip.gross_income)}</span>
+                                                    <div className="flex flex-wrap gap-3 text-xs text-neutral-500">
+                                                        <span>
+                                                            Bruto:{' '}
+                                                            {formatRupiah(
+                                                                slip.gross_income,
+                                                            )}
+                                                        </span>
                                                         <span>•</span>
-                                                        <span>PPh 21 TER: {formatRupiah(slip.tax_pph21_amount)}</span>
+                                                        <span>
+                                                            PPh 21 TER:{' '}
+                                                            {formatRupiah(
+                                                                slip.tax_pph21_amount,
+                                                            )}
+                                                        </span>
                                                         <span>•</span>
-                                                        <span>Total Potongan: {formatRupiah(slip.total_deductions)}</span>
+                                                        <span>
+                                                            Total Potongan:{' '}
+                                                            {formatRupiah(
+                                                                slip.total_deductions,
+                                                            )}
+                                                        </span>
                                                     </div>
                                                 </div>
 
                                                 <div className="flex items-center gap-4">
                                                     <div className="text-right">
-                                                        <span className="text-xs text-neutral-500 block">Take Home Pay</span>
+                                                        <span className="block text-xs text-neutral-500">
+                                                            Take Home Pay
+                                                        </span>
                                                         <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                                                            {formatRupiah(slip.take_home_pay)}
+                                                            {formatRupiah(
+                                                                slip.take_home_pay,
+                                                            )}
                                                         </span>
                                                     </div>
 
-                                                    <Link href={`/dashboard/payslips/${slip.id}`}>
+                                                    <Link
+                                                        href={`/dashboard/payslips/${slip.id}`}
+                                                    >
                                                         <Button size="sm">
                                                             <Eye className="mr-2 h-4 w-4" />
                                                             Buka Slip
@@ -182,4 +221,3 @@ export default function EssPayslipsPage({ employee, payslips }: Props) {
         </AppLayout>
     );
 }
-

@@ -22,7 +22,6 @@ use App\Http\Controllers\RecruitmentController;
 use App\Http\Controllers\ReimbursementController;
 use App\Http\Controllers\SalaryComponentController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::inertia('/', 'welcome')->name('home');
 Route::get('/verify/paklaring/{token}', [OffboardingController::class, 'showLetter'])->name('paklaring.verify');

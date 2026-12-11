@@ -42,4 +42,3 @@ class ExitClearanceItem extends Model
         return $this->belongsTo(User::class, 'cleared_by_user_id');
     }
 }
-

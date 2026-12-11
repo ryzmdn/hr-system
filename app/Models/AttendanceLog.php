@@ -54,4 +54,3 @@ class AttendanceLog extends Model
         return $this->belongsTo(EmployeeRoster::class, 'roster_id');
     }
 }
-

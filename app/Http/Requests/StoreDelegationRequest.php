@@ -23,4 +23,3 @@ class StoreDelegationRequest extends FormRequest
         ];
     }
 }
-

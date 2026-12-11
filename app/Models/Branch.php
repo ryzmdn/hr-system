@@ -50,4 +50,3 @@ class Branch extends Model
         return $this->hasMany(Employee::class, 'current_branch_id');
     }
 }
-

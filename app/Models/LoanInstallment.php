@@ -41,4 +41,3 @@ class LoanInstallment extends Model
         return $this->belongsTo(PayrollPeriod::class, 'payroll_period_id');
     }
 }
-

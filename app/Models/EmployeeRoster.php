@@ -50,4 +50,3 @@ class EmployeeRoster extends Model
         return $this->hasOne(AttendanceSummary::class, 'roster_id');
     }
 }
-

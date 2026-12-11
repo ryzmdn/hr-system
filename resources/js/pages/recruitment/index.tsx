@@ -42,10 +42,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import AppLayout from '@/layouts/app-layout';
-import type {
-    CandidateItem,
-    JobPostingItem,
-} from '@/types/hris';
+import type { CandidateItem, JobPostingItem } from '@/types/hris';
 
 interface Props {
     postings: JobPostingItem[];
@@ -66,15 +63,22 @@ export default function RecruitmentIndexPage({
     stages,
     postingStatuses,
 }: Props) {
-    const { auth } = usePage<{ auth?: { user?: { role?: string }; permissions?: string[] } }>().props;
-    const isSuperAdmin = auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
-    const canManageRecruitment = isSuperAdmin || auth?.permissions?.includes('recruitment.manage');
+    const { auth } = usePage<{
+        auth?: { user?: { role?: string }; permissions?: string[] };
+    }>().props;
+    const isSuperAdmin =
+        auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
+    const canManageRecruitment =
+        isSuperAdmin || auth?.permissions?.includes('recruitment.manage');
 
-    const [activeTab, setActiveTab] = useState<'postings' | 'candidates'>('postings');
+    const [activeTab, setActiveTab] = useState<'postings' | 'candidates'>(
+        'postings',
+    );
     const [isCreatePostingOpen, setIsCreatePostingOpen] = useState(false);
     const [isApplyOpen, setIsApplyOpen] = useState(false);
     const [isHireOpen, setIsHireOpen] = useState(false);
-    const [selectedCandidate, setSelectedCandidate] = useState<CandidateItem | null>(null);
+    const [selectedCandidate, setSelectedCandidate] =
+        useState<CandidateItem | null>(null);
 
     const [postingForm, setPostingForm] = useState({
         title: '',
@@ -117,7 +121,9 @@ export default function RecruitmentIndexPage({
         }).format(val || 0);
     };
 
-    const totalOpenings = postings.filter((p) => p.status === 'PUBLISHED').length;
+    const totalOpenings = postings.filter(
+        (p) => p.status === 'PUBLISHED',
+    ).length;
     const totalQuota = postings.reduce((acc, p) => acc + p.quota, 0);
     const totalHired = candidates.filter((c) => c.stage === 'HIRED').length;
 
@@ -152,7 +158,10 @@ export default function RecruitmentIndexPage({
         data.append('email', candidateForm.email);
         data.append('phone_number', candidateForm.phone_number);
         data.append('portfolio_url', candidateForm.portfolio_url);
-        data.append('expected_salary', candidateForm.expected_salary.toString());
+        data.append(
+            'expected_salary',
+            candidateForm.expected_salary.toString(),
+        );
         if (resumeFile) {
             data.append('resume_file', resumeFile);
         }
@@ -183,12 +192,16 @@ export default function RecruitmentIndexPage({
         e.preventDefault();
         if (!selectedCandidate) return;
 
-        router.post(`/dashboard/recruitment/candidates/${selectedCandidate.id}/hire`, hireForm, {
-            onSuccess: () => {
-                setIsHireOpen(false);
-                setSelectedCandidate(null);
+        router.post(
+            `/dashboard/recruitment/candidates/${selectedCandidate.id}/hire`,
+            hireForm,
+            {
+                onSuccess: () => {
+                    setIsHireOpen(false);
+                    setSelectedCandidate(null);
+                },
             },
-        });
+        );
     };
 
     return (
@@ -207,7 +220,9 @@ export default function RecruitmentIndexPage({
                             Rekrutmen & Pelacakan Kandidat (ATS)
                         </h1>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                            Perencanaan tenaga kerja (MPP), publikasi lowongan, pipeline seleksi pelamar, hingga bridging ke onboarding karyawan baru.
+                            Perencanaan tenaga kerja (MPP), publikasi lowongan,
+                            pipeline seleksi pelamar, hingga bridging ke
+                            onboarding karyawan baru.
                         </p>
                     </div>
 
@@ -244,7 +259,7 @@ export default function RecruitmentIndexPage({
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                 {totalOpenings} Posisi
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 Total alokasi kuota MPP: {totalQuota} orang
                             </p>
                         </CardContent>
@@ -261,7 +276,7 @@ export default function RecruitmentIndexPage({
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                 {candidates.length} Pelamar
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 Dalam seluruh tahapan skrining
                             </p>
                         </CardContent>
@@ -278,7 +293,7 @@ export default function RecruitmentIndexPage({
                             <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                                 {totalHired} Orang
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 Resmi bergabung sebagai karyawan
                             </p>
                         </CardContent>
@@ -294,7 +309,9 @@ export default function RecruitmentIndexPage({
                         Lowongan Kerja ({postings.length})
                     </Button>
                     <Button
-                        variant={activeTab === 'candidates' ? 'default' : 'ghost'}
+                        variant={
+                            activeTab === 'candidates' ? 'default' : 'ghost'
+                        }
                         size="sm"
                         onClick={() => setActiveTab('candidates')}
                     >
@@ -305,38 +322,63 @@ export default function RecruitmentIndexPage({
                 {activeTab === 'postings' ? (
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {postings.map((p) => (
-                            <Card key={p.id} className="flex flex-col justify-between">
+                            <Card
+                                key={p.id}
+                                className="flex flex-col justify-between"
+                            >
                                 <CardHeader>
                                     <div className="flex items-start justify-between gap-2">
                                         <CardTitle className="text-base font-bold">
                                             {p.title}
                                         </CardTitle>
-                                        <Badge variant={p.status === 'PUBLISHED' ? 'default' : 'outline'}>
+                                        <Badge
+                                            variant={
+                                                p.status === 'PUBLISHED'
+                                                    ? 'default'
+                                                    : 'outline'
+                                            }
+                                        >
                                             {p.status}
                                         </Badge>
                                     </div>
                                     <CardDescription className="text-xs">
-                                        {p.department?.name ?? 'Umum'} • {p.branch?.name ?? 'Semua Cabang'}
+                                        {p.department?.name ?? 'Umum'} •{' '}
+                                        {p.branch?.name ?? 'Semua Cabang'}
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-3 text-xs">
                                     <div className="flex justify-between border-b pb-2">
-                                        <span className="text-neutral-500">Status Kontrak</span>
-                                        <span className="font-semibold">{p.employment_status}</span>
+                                        <span className="text-neutral-500">
+                                            Status Kontrak
+                                        </span>
+                                        <span className="font-semibold">
+                                            {p.employment_status}
+                                        </span>
                                     </div>
                                     <div className="flex justify-between border-b pb-2">
-                                        <span className="text-neutral-500">Target Kuota</span>
-                                        <span className="font-semibold">{p.quota} Orang</span>
+                                        <span className="text-neutral-500">
+                                            Target Kuota
+                                        </span>
+                                        <span className="font-semibold">
+                                            {p.quota} Orang
+                                        </span>
                                     </div>
                                     <div className="flex justify-between border-b pb-2">
-                                        <span className="text-neutral-500">Rentang Gaji</span>
+                                        <span className="text-neutral-500">
+                                            Rentang Gaji
+                                        </span>
                                         <span className="font-semibold text-emerald-600">
-                                            {formatRupiah(p.salary_range_min)} - {formatRupiah(p.salary_range_max)}
+                                            {formatRupiah(p.salary_range_min)} -{' '}
+                                            {formatRupiah(p.salary_range_max)}
                                         </span>
                                     </div>
                                     <div className="flex justify-between">
-                                        <span className="text-neutral-500">Pelamar Terdaftar</span>
-                                        <span className="font-bold text-blue-600">{p.candidates_count ?? 0} Pelamar</span>
+                                        <span className="text-neutral-500">
+                                            Pelamar Terdaftar
+                                        </span>
+                                        <span className="font-bold text-blue-600">
+                                            {p.candidates_count ?? 0} Pelamar
+                                        </span>
                                     </div>
                                 </CardContent>
                             </Card>
@@ -354,81 +396,159 @@ export default function RecruitmentIndexPage({
                                 <table className="w-full text-left text-sm">
                                     <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                                         <tr>
-                                            <th className="px-4 py-3 font-medium">Nama Pelamar</th>
-                                            <th className="px-4 py-3 font-medium">Lowongan Dilamar</th>
-                                            <th className="px-4 py-3 font-medium">Kontak</th>
-                                            <th className="px-4 py-3 font-medium">Ekspektasi Gaji</th>
-                                            <th className="px-4 py-3 font-medium">Tahapan Seleksi</th>
-                                            <th className="px-4 py-3 font-medium text-right">Aksi</th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Nama Pelamar
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Lowongan Dilamar
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Kontak
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Ekspektasi Gaji
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Tahapan Seleksi
+                                            </th>
+                                            <th className="px-4 py-3 text-right font-medium">
+                                                Aksi
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                                         {candidates.length === 0 ? (
                                             <tr>
-                                                <td colSpan={6} className="px-4 py-6 text-center text-sm text-neutral-500">
-                                                    Belum ada pelamar di pipeline.
+                                                <td
+                                                    colSpan={6}
+                                                    className="px-4 py-6 text-center text-sm text-neutral-500"
+                                                >
+                                                    Belum ada pelamar di
+                                                    pipeline.
                                                 </td>
                                             </tr>
                                         ) : (
                                             candidates.map((cand) => (
-                                                <tr key={cand.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
-                                                    <td className="px-4 py-3 font-medium">{cand.name}</td>
+                                                <tr
+                                                    key={cand.id}
+                                                    className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50"
+                                                >
+                                                    <td className="px-4 py-3 font-medium">
+                                                        {cand.name}
+                                                    </td>
                                                     <td className="px-4 py-3">
-                                                        <span className="text-xs font-semibold">{cand.job_posting?.title}</span>
+                                                        <span className="text-xs font-semibold">
+                                                            {
+                                                                cand.job_posting
+                                                                    ?.title
+                                                            }
+                                                        </span>
                                                     </td>
                                                     <td className="px-4 py-3 text-xs">
                                                         <div>{cand.email}</div>
-                                                        <div className="text-neutral-400">{cand.phone_number ?? '-'}</div>
+                                                        <div className="text-neutral-400">
+                                                            {cand.phone_number ??
+                                                                '-'}
+                                                        </div>
                                                     </td>
-                                                    <td className="px-4 py-3 text-xs font-mono font-medium">
-                                                        {cand.expected_salary > 0 ? formatRupiah(cand.expected_salary) : '-'}
+                                                    <td className="px-4 py-3 font-mono text-xs font-medium">
+                                                        {cand.expected_salary >
+                                                        0
+                                                            ? formatRupiah(
+                                                                  cand.expected_salary,
+                                                              )
+                                                            : '-'}
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         {canManageRecruitment ? (
                                                             <Select
-                                                                value={cand.stage}
-                                                                onValueChange={(val) => handleUpdateStage(cand.id, val)}
+                                                                value={
+                                                                    cand.stage
+                                                                }
+                                                                onValueChange={(
+                                                                    val,
+                                                                ) =>
+                                                                    handleUpdateStage(
+                                                                        cand.id,
+                                                                        val,
+                                                                    )
+                                                                }
                                                             >
-                                                                <SelectTrigger className="h-8 text-xs w-44">
+                                                                <SelectTrigger className="h-8 w-44 text-xs">
                                                                     <SelectValue />
                                                                 </SelectTrigger>
                                                                 <SelectContent>
-                                                                    {stages.map((s) => (
-                                                                        <SelectItem key={s.value} value={s.value}>
-                                                                            {s.label}
-                                                                        </SelectItem>
-                                                                    ))}
+                                                                    {stages.map(
+                                                                        (s) => (
+                                                                            <SelectItem
+                                                                                key={
+                                                                                    s.value
+                                                                                }
+                                                                                value={
+                                                                                    s.value
+                                                                                }
+                                                                            >
+                                                                                {
+                                                                                    s.label
+                                                                                }
+                                                                            </SelectItem>
+                                                                        ),
+                                                                    )}
                                                                 </SelectContent>
                                                             </Select>
                                                         ) : (
-                                                            <Badge variant="outline" className="text-xs">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className="text-xs"
+                                                            >
                                                                 {cand.stage}
                                                             </Badge>
                                                         )}
                                                     </td>
                                                     <td className="px-4 py-3 text-right">
-                                                        {canManageRecruitment && cand.stage === 'OFFERING' && (
-                                                            <Button
-                                                                size="sm"
-                                                                className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700"
-                                                                onClick={() => {
-                                                                    setSelectedCandidate(cand);
-                                                                    setHireForm({
-                                                                        ...hireForm,
-                                                                        agreed_salary: cand.expected_salary || 10000000,
-                                                                    });
-                                                                    setIsHireOpen(true);
-                                                                }}
-                                                            >
-                                                                <UserCheck className="mr-1.5 h-3.5 w-3.5" />
-                                                                Hire Jadi Karyawan
-                                                            </Button>
-                                                        )}
-                                                        {cand.stage === 'HIRED' && cand.hired_employee && (
-                                                            <Badge variant="outline" className="text-[10px] text-emerald-600 border-emerald-300">
-                                                                NIK: {cand.hired_employee.nik}
-                                                            </Badge>
-                                                        )}
+                                                        {canManageRecruitment &&
+                                                            cand.stage ===
+                                                                'OFFERING' && (
+                                                                <Button
+                                                                    size="sm"
+                                                                    className="h-8 bg-emerald-600 text-xs hover:bg-emerald-700"
+                                                                    onClick={() => {
+                                                                        setSelectedCandidate(
+                                                                            cand,
+                                                                        );
+                                                                        setHireForm(
+                                                                            {
+                                                                                ...hireForm,
+                                                                                agreed_salary:
+                                                                                    cand.expected_salary ||
+                                                                                    10000000,
+                                                                            },
+                                                                        );
+                                                                        setIsHireOpen(
+                                                                            true,
+                                                                        );
+                                                                    }}
+                                                                >
+                                                                    <UserCheck className="mr-1.5 h-3.5 w-3.5" />
+                                                                    Hire Jadi
+                                                                    Karyawan
+                                                                </Button>
+                                                            )}
+                                                        {cand.stage ===
+                                                            'HIRED' &&
+                                                            cand.hired_employee && (
+                                                                <Badge
+                                                                    variant="outline"
+                                                                    className="border-emerald-300 text-[10px] text-emerald-600"
+                                                                >
+                                                                    NIK:{' '}
+                                                                    {
+                                                                        cand
+                                                                            .hired_employee
+                                                                            .nik
+                                                                    }
+                                                                </Badge>
+                                                            )}
                                                     </td>
                                                 </tr>
                                             ))
@@ -441,22 +561,33 @@ export default function RecruitmentIndexPage({
                 )}
             </div>
 
-            <Dialog open={isCreatePostingOpen} onOpenChange={setIsCreatePostingOpen}>
+            <Dialog
+                open={isCreatePostingOpen}
+                onOpenChange={setIsCreatePostingOpen}
+            >
                 <DialogContent className="max-w-xl">
                     <DialogHeader>
                         <DialogTitle>Buka Lowongan Pekerjaan Baru</DialogTitle>
                         <DialogDescription>
-                            Tentukan judul, kuota alokasi tenaga kerja, dan rentang kompensasi.
+                            Tentukan judul, kuota alokasi tenaga kerja, dan
+                            rentang kompensasi.
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleCreatePosting} className="space-y-4">
                         <div>
-                            <Label htmlFor="posting_title">Judul Posisi Lowongan</Label>
+                            <Label htmlFor="posting_title">
+                                Judul Posisi Lowongan
+                            </Label>
                             <Input
                                 id="posting_title"
                                 placeholder="Contoh: Senior Full-Stack Engineer"
                                 value={postingForm.title}
-                                onChange={(e) => setPostingForm({ ...postingForm, title: e.target.value })}
+                                onChange={(e) =>
+                                    setPostingForm({
+                                        ...postingForm,
+                                        title: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
@@ -466,14 +597,22 @@ export default function RecruitmentIndexPage({
                                 <Label>Departemen</Label>
                                 <Select
                                     value={postingForm.department_id}
-                                    onValueChange={(val) => setPostingForm({ ...postingForm, department_id: val })}
+                                    onValueChange={(val) =>
+                                        setPostingForm({
+                                            ...postingForm,
+                                            department_id: val,
+                                        })
+                                    }
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Pilih departemen" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {departments.map((d) => (
-                                            <SelectItem key={d.id} value={d.id.toString()}>
+                                            <SelectItem
+                                                key={d.id}
+                                                value={d.id.toString()}
+                                            >
                                                 {d.name}
                                             </SelectItem>
                                         ))}
@@ -485,14 +624,22 @@ export default function RecruitmentIndexPage({
                                 <Label>Cabang Penempatan</Label>
                                 <Select
                                     value={postingForm.branch_id}
-                                    onValueChange={(val) => setPostingForm({ ...postingForm, branch_id: val })}
+                                    onValueChange={(val) =>
+                                        setPostingForm({
+                                            ...postingForm,
+                                            branch_id: val,
+                                        })
+                                    }
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Pilih cabang" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {branches.map((b) => (
-                                            <SelectItem key={b.id} value={b.id.toString()}>
+                                            <SelectItem
+                                                key={b.id}
+                                                value={b.id.toString()}
+                                            >
                                                 {b.name}
                                             </SelectItem>
                                         ))}
@@ -503,24 +650,40 @@ export default function RecruitmentIndexPage({
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="quota">Target Kuota MPP (Orang)</Label>
+                                <Label htmlFor="quota">
+                                    Target Kuota MPP (Orang)
+                                </Label>
                                 <Input
                                     id="quota"
                                     type="number"
                                     min="1"
                                     value={postingForm.quota}
-                                    onChange={(e) => setPostingForm({ ...postingForm, quota: Number(e.target.value) })}
+                                    onChange={(e) =>
+                                        setPostingForm({
+                                            ...postingForm,
+                                            quota: Number(e.target.value),
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="min_exp">Min. Pengalaman (Tahun)</Label>
+                                <Label htmlFor="min_exp">
+                                    Min. Pengalaman (Tahun)
+                                </Label>
                                 <Input
                                     id="min_exp"
                                     type="number"
                                     min="0"
                                     value={postingForm.min_experience_years}
-                                    onChange={(e) => setPostingForm({ ...postingForm, min_experience_years: Number(e.target.value) })}
+                                    onChange={(e) =>
+                                        setPostingForm({
+                                            ...postingForm,
+                                            min_experience_years: Number(
+                                                e.target.value,
+                                            ),
+                                        })
+                                    }
                                     required
                                 />
                             </div>
@@ -528,45 +691,72 @@ export default function RecruitmentIndexPage({
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="sal_min">Gaji Minimal (IDR)</Label>
+                                <Label htmlFor="sal_min">
+                                    Gaji Minimal (IDR)
+                                </Label>
                                 <Input
                                     id="sal_min"
                                     type="number"
                                     step="500000"
                                     value={postingForm.salary_range_min}
-                                    onChange={(e) => setPostingForm({ ...postingForm, salary_range_min: Number(e.target.value) })}
+                                    onChange={(e) =>
+                                        setPostingForm({
+                                            ...postingForm,
+                                            salary_range_min: Number(
+                                                e.target.value,
+                                            ),
+                                        })
+                                    }
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="sal_max">Gaji Maksimal (IDR)</Label>
+                                <Label htmlFor="sal_max">
+                                    Gaji Maksimal (IDR)
+                                </Label>
                                 <Input
                                     id="sal_max"
                                     type="number"
                                     step="500000"
                                     value={postingForm.salary_range_max}
-                                    onChange={(e) => setPostingForm({ ...postingForm, salary_range_max: Number(e.target.value) })}
+                                    onChange={(e) =>
+                                        setPostingForm({
+                                            ...postingForm,
+                                            salary_range_max: Number(
+                                                e.target.value,
+                                            ),
+                                        })
+                                    }
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <Label htmlFor="desc">Deskripsi Tanggung Jawab Pekerjaan</Label>
+                            <Label htmlFor="desc">
+                                Deskripsi Tanggung Jawab Pekerjaan
+                            </Label>
                             <Input
                                 id="desc"
                                 placeholder="Tanggung jawab utama posisi..."
                                 value={postingForm.description}
-                                onChange={(e) => setPostingForm({ ...postingForm, description: e.target.value })}
+                                onChange={(e) =>
+                                    setPostingForm({
+                                        ...postingForm,
+                                        description: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsCreatePostingOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsCreatePostingOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Terbitkan Lowongan
-                            </Button>
+                            <Button type="submit">Terbitkan Lowongan</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -575,9 +765,12 @@ export default function RecruitmentIndexPage({
             <Dialog open={isApplyOpen} onOpenChange={setIsApplyOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Input Pelamar Baru ke Pipeline</DialogTitle>
+                        <DialogTitle>
+                            Input Pelamar Baru ke Pipeline
+                        </DialogTitle>
                         <DialogDescription>
-                            Masukkan identitas dan CV kandidat untuk proses skrining HR.
+                            Masukkan identitas dan CV kandidat untuk proses
+                            skrining HR.
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleApply} className="space-y-4">
@@ -585,14 +778,22 @@ export default function RecruitmentIndexPage({
                             <Label>Pilih Lowongan</Label>
                             <Select
                                 value={candidateForm.job_posting_id}
-                                onValueChange={(val) => setCandidateForm({ ...candidateForm, job_posting_id: val })}
+                                onValueChange={(val) =>
+                                    setCandidateForm({
+                                        ...candidateForm,
+                                        job_posting_id: val,
+                                    })
+                                }
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih lowongan" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {postings.map((p) => (
-                                        <SelectItem key={p.id} value={p.id.toString()}>
+                                        <SelectItem
+                                            key={p.id}
+                                            value={p.id.toString()}
+                                        >
                                             {p.title}
                                         </SelectItem>
                                     ))}
@@ -601,12 +802,19 @@ export default function RecruitmentIndexPage({
                         </div>
 
                         <div>
-                            <Label htmlFor="cand_name">Nama Lengkap Pelamar</Label>
+                            <Label htmlFor="cand_name">
+                                Nama Lengkap Pelamar
+                            </Label>
                             <Input
                                 id="cand_name"
                                 placeholder="Contoh: Dimas Aditya"
                                 value={candidateForm.name}
-                                onChange={(e) => setCandidateForm({ ...candidateForm, name: e.target.value })}
+                                onChange={(e) =>
+                                    setCandidateForm({
+                                        ...candidateForm,
+                                        name: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
@@ -619,34 +827,55 @@ export default function RecruitmentIndexPage({
                                     type="email"
                                     placeholder="dimas@email.com"
                                     value={candidateForm.email}
-                                    onChange={(e) => setCandidateForm({ ...candidateForm, email: e.target.value })}
+                                    onChange={(e) =>
+                                        setCandidateForm({
+                                            ...candidateForm,
+                                            email: e.target.value,
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="cand_phone">Nomor Telepon / WhatsApp</Label>
+                                <Label htmlFor="cand_phone">
+                                    Nomor Telepon / WhatsApp
+                                </Label>
                                 <Input
                                     id="cand_phone"
                                     placeholder="08123456789"
                                     value={candidateForm.phone_number}
-                                    onChange={(e) => setCandidateForm({ ...candidateForm, phone_number: e.target.value })}
+                                    onChange={(e) =>
+                                        setCandidateForm({
+                                            ...candidateForm,
+                                            phone_number: e.target.value,
+                                        })
+                                    }
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <Label htmlFor="cand_sal">Ekspektasi Gaji Bulanan (IDR)</Label>
+                            <Label htmlFor="cand_sal">
+                                Ekspektasi Gaji Bulanan (IDR)
+                            </Label>
                             <Input
                                 id="cand_sal"
                                 type="number"
                                 step="500000"
                                 value={candidateForm.expected_salary}
-                                onChange={(e) => setCandidateForm({ ...candidateForm, expected_salary: Number(e.target.value) })}
+                                onChange={(e) =>
+                                    setCandidateForm({
+                                        ...candidateForm,
+                                        expected_salary: Number(e.target.value),
+                                    })
+                                }
                             />
                         </div>
 
                         <div>
-                            <Label htmlFor="resume_file">Unggah Resume / CV (PDF)</Label>
+                            <Label htmlFor="resume_file">
+                                Unggah Resume / CV (PDF)
+                            </Label>
                             <Input
                                 id="resume_file"
                                 type="file"
@@ -660,12 +889,14 @@ export default function RecruitmentIndexPage({
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsApplyOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsApplyOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Simpan ke Pipeline
-                            </Button>
+                            <Button type="submit">Simpan ke Pipeline</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -674,9 +905,12 @@ export default function RecruitmentIndexPage({
             <Dialog open={isHireOpen} onOpenChange={setIsHireOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Hire Kandidat Menjadi Karyawan Resmi</DialogTitle>
+                        <DialogTitle>
+                            Hire Kandidat Menjadi Karyawan Resmi
+                        </DialogTitle>
                         <DialogDescription>
-                            Kandidat: {selectedCandidate?.name} ({selectedCandidate?.email})
+                            Kandidat: {selectedCandidate?.name} (
+                            {selectedCandidate?.email})
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleHire} className="space-y-4">
@@ -685,14 +919,22 @@ export default function RecruitmentIndexPage({
                                 <Label>Cabang Penempatan</Label>
                                 <Select
                                     value={hireForm.branch_id}
-                                    onValueChange={(val) => setHireForm({ ...hireForm, branch_id: val })}
+                                    onValueChange={(val) =>
+                                        setHireForm({
+                                            ...hireForm,
+                                            branch_id: val,
+                                        })
+                                    }
                                 >
                                     <SelectTrigger>
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {branches.map((b) => (
-                                            <SelectItem key={b.id} value={b.id.toString()}>
+                                            <SelectItem
+                                                key={b.id}
+                                                value={b.id.toString()}
+                                            >
                                                 {b.name}
                                             </SelectItem>
                                         ))}
@@ -704,14 +946,22 @@ export default function RecruitmentIndexPage({
                                 <Label>Departemen</Label>
                                 <Select
                                     value={hireForm.department_id}
-                                    onValueChange={(val) => setHireForm({ ...hireForm, department_id: val })}
+                                    onValueChange={(val) =>
+                                        setHireForm({
+                                            ...hireForm,
+                                            department_id: val,
+                                        })
+                                    }
                                 >
                                     <SelectTrigger>
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {departments.map((d) => (
-                                            <SelectItem key={d.id} value={d.id.toString()}>
+                                            <SelectItem
+                                                key={d.id}
+                                                value={d.id.toString()}
+                                            >
                                                 {d.name}
                                             </SelectItem>
                                         ))}
@@ -724,14 +974,22 @@ export default function RecruitmentIndexPage({
                             <Label>Posisi Jabatan</Label>
                             <Select
                                 value={hireForm.position_id}
-                                onValueChange={(val) => setHireForm({ ...hireForm, position_id: val })}
+                                onValueChange={(val) =>
+                                    setHireForm({
+                                        ...hireForm,
+                                        position_id: val,
+                                    })
+                                }
                             >
                                 <SelectTrigger>
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {positions.map((p) => (
-                                        <SelectItem key={p.id} value={p.id.toString()}>
+                                        <SelectItem
+                                            key={p.id}
+                                            value={p.id.toString()}
+                                        >
                                             {p.name}
                                         </SelectItem>
                                     ))}
@@ -741,30 +999,50 @@ export default function RecruitmentIndexPage({
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="hire_date">Tanggal Mulai Bekerja</Label>
+                                <Label htmlFor="hire_date">
+                                    Tanggal Mulai Bekerja
+                                </Label>
                                 <Input
                                     id="hire_date"
                                     type="date"
                                     value={hireForm.join_date}
-                                    onChange={(e) => setHireForm({ ...hireForm, join_date: e.target.value })}
+                                    onChange={(e) =>
+                                        setHireForm({
+                                            ...hireForm,
+                                            join_date: e.target.value,
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="hire_salary">Gaji Disepakati (IDR)</Label>
+                                <Label htmlFor="hire_salary">
+                                    Gaji Disepakati (IDR)
+                                </Label>
                                 <Input
                                     id="hire_salary"
                                     type="number"
                                     step="500000"
                                     value={hireForm.agreed_salary}
-                                    onChange={(e) => setHireForm({ ...hireForm, agreed_salary: Number(e.target.value) })}
+                                    onChange={(e) =>
+                                        setHireForm({
+                                            ...hireForm,
+                                            agreed_salary: Number(
+                                                e.target.value,
+                                            ),
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsHireOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsHireOpen(false)}
+                            >
                                 Batal
                             </Button>
                             <Button type="submit">
@@ -777,4 +1055,3 @@ export default function RecruitmentIndexPage({
         </AppLayout>
     );
 }
-

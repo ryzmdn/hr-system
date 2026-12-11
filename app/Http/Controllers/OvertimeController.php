@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\Employee;
 use App\Models\OvertimeRequest;
 use App\Services\OvertimeCalculationService;
 use Carbon\Carbon;
@@ -100,4 +99,3 @@ class OvertimeController extends Controller
         return back()->with('success', 'Surat Perintah Lembur (SPL) berhasil diajukan.');
     }
 }
-

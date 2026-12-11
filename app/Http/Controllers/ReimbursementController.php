@@ -6,7 +6,6 @@ namespace App\Http\Controllers;
 
 use App\Enums\ReimbursementStatus;
 use App\Models\Employee;
-use App\Models\EmployeeReimbursementBalance;
 use App\Models\ReimbursementRequest;
 use App\Models\ReimbursementType;
 use App\Services\ReimbursementService;
@@ -140,4 +139,3 @@ class ReimbursementController extends Controller
         return redirect()->back()->with('success', 'Kategori klaim reimbursement baru berhasil dibuat.');
     }
 }
-

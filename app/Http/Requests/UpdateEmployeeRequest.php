@@ -42,4 +42,3 @@ class UpdateEmployeeRequest extends FormRequest
         ];
     }
 }
-

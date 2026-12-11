@@ -121,4 +121,3 @@ class ApprovalWorkflowSeeder extends Seeder
         );
     }
 }
-

@@ -25,7 +25,7 @@ class RecruitmentAtsService
     {
         $title = (string) $data['title'];
         $baseSlug = Str::slug($title);
-        $slug = $baseSlug . '-' . Str::random(5);
+        $slug = $baseSlug.'-'.Str::random(5);
 
         return RecruitmentJobPosting::create([
             'branch_id' => $data['branch_id'] ?? null,
@@ -100,7 +100,7 @@ class RecruitmentAtsService
     ): Employee {
         return DB::transaction(function () use ($candidate, $branchId, $departmentId, $positionId, $joinDate, $agreedSalary): Employee {
             $posting = $candidate->jobPosting;
-            $nik = 'EMP' . Carbon::now()->format('ym') . str_pad((string) rand(1, 9999), 4, '0', STR_PAD_LEFT);
+            $nik = 'EMP'.Carbon::now()->format('ym').str_pad((string) rand(1, 9999), 4, '0', STR_PAD_LEFT);
 
             $employee = Employee::create([
                 'user_id' => null,
@@ -108,7 +108,7 @@ class RecruitmentAtsService
                 'name' => $candidate->name,
                 'email' => $candidate->email,
                 'phone_number' => $candidate->phone_number,
-                'id_card_number' => '3171' . rand(100000000000, 999999999999),
+                'id_card_number' => '3171'.rand(100000000000, 999999999999),
                 'gender' => 'MALE',
                 'current_branch_id' => $branchId,
                 'current_department_id' => $departmentId,
@@ -139,4 +139,3 @@ class RecruitmentAtsService
         });
     }
 }
-

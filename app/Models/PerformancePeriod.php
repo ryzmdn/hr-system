@@ -34,4 +34,3 @@ class PerformancePeriod extends Model
         return $this->hasMany(PerformanceAppraisal::class);
     }
 }
-

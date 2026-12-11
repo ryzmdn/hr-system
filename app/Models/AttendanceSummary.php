@@ -51,4 +51,3 @@ class AttendanceSummary extends Model
         return $this->belongsTo(EmployeeRoster::class, 'roster_id');
     }
 }
-

@@ -32,4 +32,3 @@ class StoreBranchRequest extends FormRequest
         ];
     }
 }
-

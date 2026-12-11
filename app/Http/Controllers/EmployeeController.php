@@ -18,7 +18,6 @@ use App\Models\JobPosition;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\EmployeeManagementService;
-use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -266,4 +265,3 @@ class EmployeeController extends Controller
         return back()->with('success', 'Perubahan karir & penyesuaian remunerasi berhasil dicatat.');
     }
 }
-

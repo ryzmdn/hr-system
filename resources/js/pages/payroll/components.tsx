@@ -42,7 +42,16 @@ import type { EmployeeListItem, SalaryComponentItem } from '@/types/hris';
 
 interface Props {
     components: SalaryComponentItem[];
-    employees: Array<EmployeeListItem & { salary_components: Array<{ id: number; salary_component_id: number; amount: number; component?: SalaryComponentItem }> }>;
+    employees: Array<
+        EmployeeListItem & {
+            salary_components: Array<{
+                id: number;
+                salary_component_id: number;
+                amount: number;
+                component?: SalaryComponentItem;
+            }>;
+        }
+    >;
     componentTypes: { value: string; label: string }[];
 }
 
@@ -51,9 +60,13 @@ export default function SalaryComponentsPage({
     employees,
     componentTypes,
 }: Props) {
-    const { auth } = usePage<{ auth?: { user?: { role?: string }; permissions?: string[] } }>().props;
-    const isSuperAdmin = auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
-    const canManagePayroll = isSuperAdmin || auth?.permissions?.includes('payroll.manage');
+    const { auth } = usePage<{
+        auth?: { user?: { role?: string }; permissions?: string[] };
+    }>().props;
+    const isSuperAdmin =
+        auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
+    const canManagePayroll =
+        isSuperAdmin || auth?.permissions?.includes('payroll.manage');
 
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isAssignOpen, setIsAssignOpen] = useState(false);
@@ -127,7 +140,10 @@ export default function SalaryComponentsPage({
             breadcrumbs={[
                 { title: 'HRIS', href: '/dashboard' },
                 { title: 'Payroll', href: '/dashboard/payroll' },
-                { title: 'Komponen Gaji & Tunjangan', href: '/dashboard/payroll/components' },
+                {
+                    title: 'Komponen Gaji & Tunjangan',
+                    href: '/dashboard/payroll/components',
+                },
             ]}
         >
             <Head title="Master Komponen Gaji & Tunjangan" />
@@ -139,7 +155,9 @@ export default function SalaryComponentsPage({
                             Master Komponen Gaji & Tunjangan
                         </h1>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                            Konfigurasi tunjangan tetap, tunjangan tidak tetap, potongan lain, serta penentuan basis objek PPh 21 dan BPJS.
+                            Konfigurasi tunjangan tetap, tunjangan tidak tetap,
+                            potongan lain, serta penentuan basis objek PPh 21
+                            dan BPJS.
                         </p>
                     </div>
 
@@ -171,7 +189,8 @@ export default function SalaryComponentsPage({
                                 Daftar Master Komponen Gaji
                             </CardTitle>
                             <CardDescription>
-                                Komponen yang aktif akan otomatis diperhitungkan dalam formulasi kalkulasi payroll.
+                                Komponen yang aktif akan otomatis diperhitungkan
+                                dalam formulasi kalkulasi payroll.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="p-0">
@@ -179,45 +198,85 @@ export default function SalaryComponentsPage({
                                 <table className="w-full text-left text-sm">
                                     <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                                         <tr>
-                                            <th className="px-4 py-3 font-medium">Kode</th>
-                                            <th className="px-4 py-3 font-medium">Nama Komponen</th>
-                                            <th className="px-4 py-3 font-medium">Tipe</th>
-                                            <th className="px-4 py-3 font-medium">Karakteristik Pajak & BPJS</th>
-                                            <th className="px-4 py-3 font-medium">Nominal Default</th>
-                                            <th className="px-4 py-3 font-medium text-right">Aksi</th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Kode
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Nama Komponen
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Tipe
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Karakteristik Pajak & BPJS
+                                            </th>
+                                            <th className="px-4 py-3 font-medium">
+                                                Nominal Default
+                                            </th>
+                                            <th className="px-4 py-3 text-right font-medium">
+                                                Aksi
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                                         {components.map((c) => (
-                                            <tr key={c.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
-                                                <td className="px-4 py-3 font-mono font-semibold text-xs">{c.code}</td>
-                                                <td className="px-4 py-3 font-medium">{c.name}</td>
+                                            <tr
+                                                key={c.id}
+                                                className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50"
+                                            >
+                                                <td className="px-4 py-3 font-mono text-xs font-semibold">
+                                                    {c.code}
+                                                </td>
+                                                <td className="px-4 py-3 font-medium">
+                                                    {c.name}
+                                                </td>
                                                 <td className="px-4 py-3">
-                                                    <Badge variant={c.type.includes('ALLOWANCE') ? 'default' : 'secondary'}>
+                                                    <Badge
+                                                        variant={
+                                                            c.type.includes(
+                                                                'ALLOWANCE',
+                                                            )
+                                                                ? 'default'
+                                                                : 'secondary'
+                                                        }
+                                                    >
                                                         {c.type}
                                                     </Badge>
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <div className="flex flex-wrap gap-1">
                                                         {c.is_taxable && (
-                                                            <Badge variant="outline" className="text-[10px] text-blue-600 border-blue-200">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className="border-blue-200 text-[10px] text-blue-600"
+                                                            >
                                                                 Objek PPh 21
                                                             </Badge>
                                                         )}
                                                         {c.is_bpjs_tk_base && (
-                                                            <Badge variant="outline" className="text-[10px] text-purple-600 border-purple-200">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className="border-purple-200 text-[10px] text-purple-600"
+                                                            >
                                                                 Basis BPJS TK
                                                             </Badge>
                                                         )}
                                                         {c.is_bpjs_kes_base && (
-                                                            <Badge variant="outline" className="text-[10px] text-emerald-600 border-emerald-200">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className="border-emerald-200 text-[10px] text-emerald-600"
+                                                            >
                                                                 Basis BPJS Kes
                                                             </Badge>
                                                         )}
                                                     </div>
                                                 </td>
                                                 <td className="px-4 py-3 font-mono text-xs">
-                                                    {c.default_amount > 0 ? formatRupiah(c.default_amount) : '-'}
+                                                    {c.default_amount > 0
+                                                        ? formatRupiah(
+                                                              c.default_amount,
+                                                          )
+                                                        : '-'}
                                                 </td>
                                                 <td className="px-4 py-3 text-right">
                                                     {canManagePayroll && (
@@ -225,7 +284,11 @@ export default function SalaryComponentsPage({
                                                             variant="ghost"
                                                             size="sm"
                                                             className="h-8 w-8 p-0 text-red-500 hover:text-red-700"
-                                                            onClick={() => handleDeleteComponent(c.id)}
+                                                            onClick={() =>
+                                                                handleDeleteComponent(
+                                                                    c.id,
+                                                                )
+                                                            }
                                                         >
                                                             <Trash2 className="h-4 w-4" />
                                                         </Button>
@@ -249,32 +312,44 @@ export default function SalaryComponentsPage({
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4 text-xs text-neutral-600 dark:text-neutral-400">
-                            <div className="rounded-lg border p-3 space-y-1 bg-neutral-50 dark:bg-neutral-900/60">
-                                <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                            <div className="space-y-1 rounded-lg border bg-neutral-50 p-3 dark:bg-neutral-900/60">
+                                <span className="block font-semibold text-neutral-900 dark:text-neutral-100">
                                     PPh 21 Tarif Efektif Rata-Rata (TER)
                                 </span>
                                 <p>
-                                    Berdasarkan PP 58/2023 & PMK 168/2023, TER bulanan dikelompokkan menjadi Kategori A, B, dan C berdasarkan status PTKP.
+                                    Berdasarkan PP 58/2023 & PMK 168/2023, TER
+                                    bulanan dikelompokkan menjadi Kategori A, B,
+                                    dan C berdasarkan status PTKP.
                                 </p>
                             </div>
 
-                            <div className="rounded-lg border p-3 space-y-1 bg-neutral-50 dark:bg-neutral-900/60">
-                                <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                            <div className="space-y-1 rounded-lg border bg-neutral-50 p-3 dark:bg-neutral-900/60">
+                                <span className="block font-semibold text-neutral-900 dark:text-neutral-100">
                                     Batas Maksimal Upah BPJS (Wage Caps)
                                 </span>
-                                <ul className="list-disc pl-4 space-y-0.5">
-                                    <li>Jaminan Pensiun (JP): Maks. Rp 10.042.300 / bln</li>
-                                    <li>BPJS Kesehatan: Maks. Rp 12.000.000 / bln</li>
-                                    <li>JHT & JKK/JKM: Tidak ada batas atas nominal upah</li>
+                                <ul className="list-disc space-y-0.5 pl-4">
+                                    <li>
+                                        Jaminan Pensiun (JP): Maks. Rp
+                                        10.042.300 / bln
+                                    </li>
+                                    <li>
+                                        BPJS Kesehatan: Maks. Rp 12.000.000 /
+                                        bln
+                                    </li>
+                                    <li>
+                                        JHT & JKK/JKM: Tidak ada batas atas
+                                        nominal upah
+                                    </li>
                                 </ul>
                             </div>
 
-                            <div className="rounded-lg border p-3 space-y-1 bg-neutral-50 dark:bg-neutral-900/60">
-                                <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                            <div className="space-y-1 rounded-lg border bg-neutral-50 p-3 dark:bg-neutral-900/60">
+                                <span className="block font-semibold text-neutral-900 dark:text-neutral-100">
                                     Formulasi Lembur PP 35/2021
                                 </span>
                                 <p>
-                                    Upah per jam lembur bernilai 1/173 dari upah bulanan (Gaji Pokok + Tunjangan Tetap).
+                                    Upah per jam lembur bernilai 1/173 dari upah
+                                    bulanan (Gaji Pokok + Tunjangan Tetap).
                                 </p>
                             </div>
                         </CardContent>
@@ -287,10 +362,14 @@ export default function SalaryComponentsPage({
                     <DialogHeader>
                         <DialogTitle>Tambah Komponen Gaji Baru</DialogTitle>
                         <DialogDescription>
-                            Tentukan kode, nama, jenis komponen, dan aturan perpajakannya.
+                            Tentukan kode, nama, jenis komponen, dan aturan
+                            perpajakannya.
                         </DialogDescription>
                     </DialogHeader>
-                    <form onSubmit={handleCreateComponent} className="space-y-4">
+                    <form
+                        onSubmit={handleCreateComponent}
+                        className="space-y-4"
+                    >
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <Label htmlFor="comp_code">Kode Komponen</Label>
@@ -298,22 +377,37 @@ export default function SalaryComponentsPage({
                                     id="comp_code"
                                     placeholder="TJ_TRANSPORT"
                                     value={componentForm.code}
-                                    onChange={(e) => setComponentForm({ ...componentForm, code: e.target.value })}
+                                    onChange={(e) =>
+                                        setComponentForm({
+                                            ...componentForm,
+                                            code: e.target.value,
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="comp_type">Jenis Komponen</Label>
+                                <Label htmlFor="comp_type">
+                                    Jenis Komponen
+                                </Label>
                                 <Select
                                     value={componentForm.type}
-                                    onValueChange={(val) => setComponentForm({ ...componentForm, type: val })}
+                                    onValueChange={(val) =>
+                                        setComponentForm({
+                                            ...componentForm,
+                                            type: val,
+                                        })
+                                    }
                                 >
                                     <SelectTrigger id="comp_type">
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {componentTypes.map((t) => (
-                                            <SelectItem key={t.value} value={t.value}>
+                                            <SelectItem
+                                                key={t.value}
+                                                value={t.value}
+                                            >
                                                 {t.label}
                                             </SelectItem>
                                         ))}
@@ -328,19 +422,31 @@ export default function SalaryComponentsPage({
                                 id="comp_name"
                                 placeholder="Tunjangan Transportasi & Uang Makan"
                                 value={componentForm.name}
-                                onChange={(e) => setComponentForm({ ...componentForm, name: e.target.value })}
+                                onChange={(e) =>
+                                    setComponentForm({
+                                        ...componentForm,
+                                        name: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
 
                         <div>
-                            <Label htmlFor="default_amount">Nominal Standar (Default)</Label>
+                            <Label htmlFor="default_amount">
+                                Nominal Standar (Default)
+                            </Label>
                             <Input
                                 id="default_amount"
                                 type="number"
                                 placeholder="0"
                                 value={componentForm.default_amount}
-                                onChange={(e) => setComponentForm({ ...componentForm, default_amount: Number(e.target.value) })}
+                                onChange={(e) =>
+                                    setComponentForm({
+                                        ...componentForm,
+                                        default_amount: Number(e.target.value),
+                                    })
+                                }
                             />
                         </div>
 
@@ -349,35 +455,67 @@ export default function SalaryComponentsPage({
                                 <Checkbox
                                     id="is_taxable"
                                     checked={componentForm.is_taxable}
-                                    onCheckedChange={(checked: boolean) => setComponentForm({ ...componentForm, is_taxable: Boolean(checked) })}
+                                    onCheckedChange={(checked: boolean) =>
+                                        setComponentForm({
+                                            ...componentForm,
+                                            is_taxable: Boolean(checked),
+                                        })
+                                    }
                                 />
-                                <Label htmlFor="is_taxable" className="cursor-pointer">Objek Pajak PPh 21</Label>
+                                <Label
+                                    htmlFor="is_taxable"
+                                    className="cursor-pointer"
+                                >
+                                    Objek Pajak PPh 21
+                                </Label>
                             </div>
                             <div className="flex items-center gap-2">
                                 <Checkbox
                                     id="is_bpjs_tk"
                                     checked={componentForm.is_bpjs_tk_base}
-                                    onCheckedChange={(checked: boolean) => setComponentForm({ ...componentForm, is_bpjs_tk_base: Boolean(checked) })}
+                                    onCheckedChange={(checked: boolean) =>
+                                        setComponentForm({
+                                            ...componentForm,
+                                            is_bpjs_tk_base: Boolean(checked),
+                                        })
+                                    }
                                 />
-                                <Label htmlFor="is_bpjs_tk" className="cursor-pointer">Masuk Basis Hitung BPJS Ketenagakerjaan</Label>
+                                <Label
+                                    htmlFor="is_bpjs_tk"
+                                    className="cursor-pointer"
+                                >
+                                    Masuk Basis Hitung BPJS Ketenagakerjaan
+                                </Label>
                             </div>
                             <div className="flex items-center gap-2">
                                 <Checkbox
                                     id="is_bpjs_kes"
                                     checked={componentForm.is_bpjs_kes_base}
-                                    onCheckedChange={(checked: boolean) => setComponentForm({ ...componentForm, is_bpjs_kes_base: Boolean(checked) })}
+                                    onCheckedChange={(checked: boolean) =>
+                                        setComponentForm({
+                                            ...componentForm,
+                                            is_bpjs_kes_base: Boolean(checked),
+                                        })
+                                    }
                                 />
-                                <Label htmlFor="is_bpjs_kes" className="cursor-pointer">Masuk Basis Hitung BPJS Kesehatan</Label>
+                                <Label
+                                    htmlFor="is_bpjs_kes"
+                                    className="cursor-pointer"
+                                >
+                                    Masuk Basis Hitung BPJS Kesehatan
+                                </Label>
                             </div>
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsCreateOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Simpan Komponen
-                            </Button>
+                            <Button type="submit">Simpan Komponen</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -386,24 +524,38 @@ export default function SalaryComponentsPage({
             <Dialog open={isAssignOpen} onOpenChange={setIsAssignOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Tetapkan Tunjangan Khusus Karyawan</DialogTitle>
+                        <DialogTitle>
+                            Tetapkan Tunjangan Khusus Karyawan
+                        </DialogTitle>
                         <DialogDescription>
-                            Tentukan nilai tunjangan tetap atau variabel untuk karyawan individual.
+                            Tentukan nilai tunjangan tetap atau variabel untuk
+                            karyawan individual.
                         </DialogDescription>
                     </DialogHeader>
-                    <form onSubmit={handleAssignToEmployee} className="space-y-4">
+                    <form
+                        onSubmit={handleAssignToEmployee}
+                        className="space-y-4"
+                    >
                         <div>
                             <Label>Karyawan</Label>
                             <Select
                                 value={assignForm.employee_id}
-                                onValueChange={(val) => setAssignForm({ ...assignForm, employee_id: val })}
+                                onValueChange={(val) =>
+                                    setAssignForm({
+                                        ...assignForm,
+                                        employee_id: val,
+                                    })
+                                }
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih karyawan" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {employees.map((emp) => (
-                                        <SelectItem key={emp.id} value={emp.id.toString()}>
+                                        <SelectItem
+                                            key={emp.id}
+                                            value={emp.id.toString()}
+                                        >
                                             {emp.name} ({emp.nik})
                                         </SelectItem>
                                     ))}
@@ -415,14 +567,22 @@ export default function SalaryComponentsPage({
                             <Label>Komponen Gaji</Label>
                             <Select
                                 value={assignForm.salary_component_id}
-                                onValueChange={(val) => setAssignForm({ ...assignForm, salary_component_id: val })}
+                                onValueChange={(val) =>
+                                    setAssignForm({
+                                        ...assignForm,
+                                        salary_component_id: val,
+                                    })
+                                }
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih komponen" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {components.map((c) => (
-                                        <SelectItem key={c.id} value={c.id.toString()}>
+                                        <SelectItem
+                                            key={c.id}
+                                            value={c.id.toString()}
+                                        >
                                             {c.name} ({c.code})
                                         </SelectItem>
                                     ))}
@@ -431,24 +591,33 @@ export default function SalaryComponentsPage({
                         </div>
 
                         <div>
-                            <Label htmlFor="assign_amount">Nominal Bulanan (IDR)</Label>
+                            <Label htmlFor="assign_amount">
+                                Nominal Bulanan (IDR)
+                            </Label>
                             <Input
                                 id="assign_amount"
                                 type="number"
                                 placeholder="1000000"
                                 value={assignForm.amount}
-                                onChange={(e) => setAssignForm({ ...assignForm, amount: Number(e.target.value) })}
+                                onChange={(e) =>
+                                    setAssignForm({
+                                        ...assignForm,
+                                        amount: Number(e.target.value),
+                                    })
+                                }
                                 required
                             />
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsAssignOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsAssignOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Simpan Tunjangan
-                            </Button>
+                            <Button type="submit">Simpan Tunjangan</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>

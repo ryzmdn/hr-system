@@ -23,4 +23,3 @@ enum ApprovalStatus: string
         };
     }
 }
-

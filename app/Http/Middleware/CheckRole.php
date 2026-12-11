@@ -35,4 +35,3 @@ class CheckRole
         abort(Response::HTTP_FORBIDDEN, 'Akses ditolak: Peran Anda tidak memiliki otoritas pada modul ini.');
     }
 }
-

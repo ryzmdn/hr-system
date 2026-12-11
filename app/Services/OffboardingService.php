@@ -92,7 +92,7 @@ class OffboardingService
                 'status' => 'PENDING',
             ]);
 
-            $letterNumber = 'PKL/' . Carbon::now()->format('Ym') . '/' . strtoupper(Str::random(5));
+            $letterNumber = 'PKL/'.Carbon::now()->format('Ym').'/'.strtoupper(Str::random(5));
             ExperienceLetter::create([
                 'offboarding_request_id' => $offboarding->id,
                 'employee_id' => $employee->id,
@@ -102,7 +102,7 @@ class OffboardingService
                 'end_date' => $effectiveDate,
                 'last_position' => $employee->position?->name ?? 'Staf',
                 'last_department' => $employee->department?->name ?? 'Operasional',
-                'verification_token' => hash('sha256', $letterNumber . $employee->nik . microtime()),
+                'verification_token' => hash('sha256', $letterNumber.$employee->nik.microtime()),
                 'is_active' => true,
             ]);
 
@@ -161,4 +161,3 @@ class OffboardingService
         });
     }
 }
-

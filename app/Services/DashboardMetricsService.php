@@ -118,6 +118,7 @@ class DashboardMetricsService
                 ->where('type', 'CLOCK_IN')
                 ->distinct('employee_id')
                 ->count('employee_id');
+
             return [
                 'name' => $dayLabel,
                 'hadir' => $hadir,
@@ -195,6 +196,7 @@ class DashboardMetricsService
                 ->where('type', 'CLOCK_IN')
                 ->distinct('employee_id')
                 ->count('employee_id');
+
             return [
                 'name' => $dayLabel,
                 'hadir' => $clockIns,
@@ -356,6 +358,7 @@ class DashboardMetricsService
                 ->where('type', 'CLOCK_IN')
                 ->distinct('employee_id')
                 ->count('employee_id');
+
             return [
                 'name' => $dayLabel,
                 'hadir' => $hadir,

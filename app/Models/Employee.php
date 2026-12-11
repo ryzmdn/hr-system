@@ -168,4 +168,3 @@ class Employee extends Model
         return $this->hasMany(PerformanceAppraisal::class, 'evaluator_id');
     }
 }
-

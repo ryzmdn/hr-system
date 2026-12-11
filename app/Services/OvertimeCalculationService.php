@@ -41,4 +41,3 @@ class OvertimeCalculationService
         return round($hourlyRate * $equivalentHours, 2);
     }
 }
-

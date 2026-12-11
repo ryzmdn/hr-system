@@ -65,4 +65,3 @@ class RecruitmentJobPosting extends Model
         return $this->hasMany(RecruitmentCandidate::class, 'job_posting_id');
     }
 }
-

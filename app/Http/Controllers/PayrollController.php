@@ -102,16 +102,15 @@ class PayrollController extends Controller
         $format = BankFormat::from($validated['bank_name']);
         $result = $this->exportService->generateBatchFile($run, $format, $request->user());
 
-        return redirect()->back()->with('success', 'File disbursement ' . $format->value . ' berhasil digenerate: ' . $result['filename']);
+        return redirect()->back()->with('success', 'File disbursement '.$format->value.' berhasil digenerate: '.$result['filename']);
     }
 
     public function downloadBatch(BankDisbursementBatch $batch): BinaryFileResponse
     {
-        $filePath = storage_path('app/' . $batch->file_path);
+        $filePath = storage_path('app/'.$batch->file_path);
 
         return response()->download($filePath, basename($batch->file_path), [
             'Content-Type' => 'text/csv',
         ]);
     }
 }
-

@@ -49,4 +49,3 @@ class ApprovalDelegation extends Model
             ->where('end_date', '>=', $date);
     }
 }
-

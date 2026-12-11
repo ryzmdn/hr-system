@@ -56,7 +56,7 @@ class EmployeeAssetController extends Controller
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $bastNumber = 'BAST/' . Carbon::now()->format('Ym') . '/' . strtoupper(Str::random(5));
+        $bastNumber = 'BAST/'.Carbon::now()->format('Ym').'/'.strtoupper(Str::random(5));
 
         EmployeeAsset::create([
             'employee_id' => $validated['employee_id'],
@@ -98,4 +98,3 @@ class EmployeeAssetController extends Controller
         return redirect()->back()->with('success', 'Pengembalian aset berhasil dicatat.');
     }
 }
-

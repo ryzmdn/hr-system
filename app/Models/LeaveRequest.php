@@ -49,4 +49,3 @@ class LeaveRequest extends Model
         return $this->morphOne(ApprovalTransaction::class, 'reference');
     }
 }
-

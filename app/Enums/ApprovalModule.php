@@ -23,4 +23,3 @@ enum ApprovalModule: string
         };
     }
 }
-

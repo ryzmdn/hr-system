@@ -169,4 +169,3 @@ class DashboardActivitySeeder extends Seeder
         }
     }
 }
-

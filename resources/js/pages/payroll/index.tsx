@@ -61,9 +61,13 @@ export default function PayrollIndex({
     recentBatches,
     bankFormats,
 }: Props) {
-    const { auth } = usePage<{ auth?: { user?: { role?: string }; permissions?: string[] } }>().props;
-    const isSuperAdmin = auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
-    const canManagePayroll = isSuperAdmin || auth?.permissions?.includes('payroll.manage');
+    const { auth } = usePage<{
+        auth?: { user?: { role?: string }; permissions?: string[] };
+    }>().props;
+    const isSuperAdmin =
+        auth?.user?.role === 'super_admin' || auth?.permissions?.includes('*');
+    const canManagePayroll =
+        isSuperAdmin || auth?.permissions?.includes('payroll.manage');
 
     const [isCreatePeriodOpen, setIsCreatePeriodOpen] = useState(false);
     const [newPeriodData, setNewPeriodData] = useState({
@@ -74,7 +78,9 @@ export default function PayrollIndex({
     });
 
     const [isProcessRunOpen, setIsProcessRunOpen] = useState(false);
-    const [selectedPeriodId, setSelectedPeriodId] = useState<number | null>(null);
+    const [selectedPeriodId, setSelectedPeriodId] = useState<number | null>(
+        null,
+    );
     const [selectedBranchId, setSelectedBranchId] = useState<string>('all');
     const [isProcessing, setIsProcessing] = useState(false);
 
@@ -120,14 +126,14 @@ export default function PayrollIndex({
                     setIsProcessing(false);
                     setIsProcessRunOpen(false);
                 },
-            }
+            },
         );
     };
 
     const handleLockRun = (runId: number) => {
         if (
             confirm(
-                'Kunci payroll ini? Slip gaji akan resmi dipublikasikan ke seluruh karyawan dan angsuran kasbon akan dipotong secara permanen.'
+                'Kunci payroll ini? Slip gaji akan resmi dipublikasikan ke seluruh karyawan dan angsuran kasbon akan dipotong secara permanen.',
             )
         ) {
             router.post(`/dashboard/payroll/runs/${runId}/lock`);
@@ -145,7 +151,7 @@ export default function PayrollIndex({
                 onSuccess: () => {
                     setIsExportBankOpen(false);
                 },
-            }
+            },
         );
     };
 
@@ -153,7 +159,10 @@ export default function PayrollIndex({
         <AppLayout
             breadcrumbs={[
                 { title: 'HRIS', href: '/dashboard' },
-                { title: 'Payroll Finansial & PPh 21 TER', href: '/dashboard/payroll' },
+                {
+                    title: 'Payroll Finansial & PPh 21 TER',
+                    href: '/dashboard/payroll',
+                },
             ]}
         >
             <Head title="Payroll Finansial & PPh 21 TER" />
@@ -165,7 +174,9 @@ export default function PayrollIndex({
                             Payroll Finansial & PPh 21 TER
                         </h1>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                            Kalkulasi gaji terintegrasi presensi & lembur PP 35/2021, PPh 21 TER PMK 168/2023, serta kepatuhan BPJS TK & Kes.
+                            Kalkulasi gaji terintegrasi presensi & lembur PP
+                            35/2021, PPh 21 TER PMK 168/2023, serta kepatuhan
+                            BPJS TK & Kes.
                         </p>
                     </div>
 
@@ -200,8 +211,10 @@ export default function PayrollIndex({
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                 {formatRupiah(latestRun?.total_net ?? 0)}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
-                                {latestRun ? `Periode ${periods[0]?.name}` : 'Belum ada kalkulasi'}
+                            <p className="mt-1 text-xs text-neutral-500">
+                                {latestRun
+                                    ? `Periode ${periods[0]?.name}`
+                                    : 'Belum ada kalkulasi'}
                             </p>
                         </CardContent>
                     </Card>
@@ -217,7 +230,7 @@ export default function PayrollIndex({
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                 {formatRupiah(latestRun?.total_tax ?? 0)}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 PMK 168/2023 Kategori A, B, C
                             </p>
                         </CardContent>
@@ -232,9 +245,11 @@ export default function PayrollIndex({
                         </CardHeader>
                         <CardContent>
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-                                {formatRupiah(latestRun?.total_bpjs_company ?? 0)}
+                                {formatRupiah(
+                                    latestRun?.total_bpjs_company ?? 0,
+                                )}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 JKK, JKM, JHT, JP, Kes
                             </p>
                         </CardContent>
@@ -249,9 +264,11 @@ export default function PayrollIndex({
                         </CardHeader>
                         <CardContent>
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-                                {formatRupiah(latestRun?.total_bpjs_employee ?? 0)}
+                                {formatRupiah(
+                                    latestRun?.total_bpjs_employee ?? 0,
+                                )}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 JHT 2%, JP 1%, Kes 1%
                             </p>
                         </CardContent>
@@ -271,24 +288,29 @@ export default function PayrollIndex({
                                             variant={
                                                 period.status === 'CLOSED'
                                                     ? 'default'
-                                                    : period.status === 'PROCESSING'
-                                                    ? 'secondary'
-                                                    : 'outline'
+                                                    : period.status ===
+                                                        'PROCESSING'
+                                                      ? 'secondary'
+                                                      : 'outline'
                                             }
                                         >
                                             {period.status}
                                         </Badge>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <div className="text-xs text-neutral-500 mr-2">
-                                            Rentang: {period.start_date} s/d {period.end_date} (Cut-off: {period.cut_off_date})
+                                        <div className="mr-2 text-xs text-neutral-500">
+                                            Rentang: {period.start_date} s/d{' '}
+                                            {period.end_date} (Cut-off:{' '}
+                                            {period.cut_off_date})
                                         </div>
                                         {canManagePayroll && (
                                             <Button
                                                 size="sm"
                                                 variant="outline"
                                                 onClick={() => {
-                                                    setSelectedPeriodId(period.id);
+                                                    setSelectedPeriodId(
+                                                        period.id,
+                                                    );
                                                     setIsProcessRunOpen(true);
                                                 }}
                                             >
@@ -300,137 +322,281 @@ export default function PayrollIndex({
                                 </div>
                             </CardHeader>
                             <CardContent className="p-0">
-                                {(!period.runs || period.runs.length === 0) ? (
+                                {!period.runs || period.runs.length === 0 ? (
                                     <div className="p-8 text-center text-sm text-neutral-500">
-                                        Belum ada kalkulasi payroll yang dijalankan untuk periode ini. Klik &quot;Hitung Payroll&quot; di atas untuk memulai.
+                                        Belum ada kalkulasi payroll yang
+                                        dijalankan untuk periode ini. Klik
+                                        &quot;Hitung Payroll&quot; di atas untuk
+                                        memulai.
                                     </div>
                                 ) : (
                                     <div className="divide-y">
-                                        {period.runs.map((run: PayrollRunItem) => (
-                                            <div key={run.id} className="p-6 space-y-4">
-                                                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                                                    <div className="flex items-center gap-3">
-                                                        <h3 className="text-base font-semibold">
-                                                            {run.branch ? `Cabang: ${run.branch.name}` : 'Seluruh Entitas / Cabang'}
-                                                        </h3>
-                                                        <Badge
-                                                            variant={
-                                                                run.status === 'LOCKED'
-                                                                    ? 'default'
-                                                                    : 'secondary'
-                                                            }
-                                                        >
-                                                            {run.status}
-                                                        </Badge>
-                                                        <span className="text-xs text-neutral-500">
-                                                            {run.payslips?.length ?? 0} Karyawan diproses
-                                                        </span>
-                                                    </div>
+                                        {period.runs.map(
+                                            (run: PayrollRunItem) => (
+                                                <div
+                                                    key={run.id}
+                                                    className="space-y-4 p-6"
+                                                >
+                                                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                                        <div className="flex items-center gap-3">
+                                                            <h3 className="text-base font-semibold">
+                                                                {run.branch
+                                                                    ? `Cabang: ${run.branch.name}`
+                                                                    : 'Seluruh Entitas / Cabang'}
+                                                            </h3>
+                                                            <Badge
+                                                                variant={
+                                                                    run.status ===
+                                                                    'LOCKED'
+                                                                        ? 'default'
+                                                                        : 'secondary'
+                                                                }
+                                                            >
+                                                                {run.status}
+                                                            </Badge>
+                                                            <span className="text-xs text-neutral-500">
+                                                                {run.payslips
+                                                                    ?.length ??
+                                                                    0}{' '}
+                                                                Karyawan
+                                                                diproses
+                                                            </span>
+                                                        </div>
 
-                                                    {canManagePayroll && (
-                                                        <div className="flex items-center gap-2">
-                                                            {run.status !== 'LOCKED' && (
+                                                        {canManagePayroll && (
+                                                            <div className="flex items-center gap-2">
+                                                                {run.status !==
+                                                                    'LOCKED' && (
+                                                                    <Button
+                                                                        size="sm"
+                                                                        variant="default"
+                                                                        onClick={() =>
+                                                                            handleLockRun(
+                                                                                run.id,
+                                                                            )
+                                                                        }
+                                                                    >
+                                                                        <Lock className="mr-2 h-4 w-4" />
+                                                                        Kunci &
+                                                                        Terbitkan
+                                                                        Slip
+                                                                    </Button>
+                                                                )}
                                                                 <Button
                                                                     size="sm"
-                                                                    variant="default"
-                                                                    onClick={() => handleLockRun(run.id)}
+                                                                    variant="outline"
+                                                                    onClick={() => {
+                                                                        setSelectedRunId(
+                                                                            run.id,
+                                                                        );
+                                                                        setIsExportBankOpen(
+                                                                            true,
+                                                                        );
+                                                                    }}
                                                                 >
-                                                                    <Lock className="mr-2 h-4 w-4" />
-                                                                    Kunci & Terbitkan Slip
+                                                                    <ArrowDownToLine className="mr-2 h-4 w-4" />
+                                                                    Export File
+                                                                    Bank
                                                                 </Button>
-                                                            )}
-                                                            <Button
-                                                                size="sm"
-                                                                variant="outline"
-                                                                onClick={() => {
-                                                                    setSelectedRunId(run.id);
-                                                                    setIsExportBankOpen(true);
-                                                                }}
-                                                            >
-                                                                <ArrowDownToLine className="mr-2 h-4 w-4" />
-                                                                Export File Bank
-                                                            </Button>
+                                                            </div>
+                                                        )}
+                                                    </div>
+
+                                                    <div className="grid grid-cols-2 gap-4 rounded-lg bg-neutral-50 p-4 text-xs sm:grid-cols-5 dark:bg-neutral-900/60">
+                                                        <div>
+                                                            <span className="block text-neutral-500">
+                                                                Total Bruto
+                                                                (Gross)
+                                                            </span>
+                                                            <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                                                                {formatRupiah(
+                                                                    run.total_gross,
+                                                                )}
+                                                            </span>
                                                         </div>
-                                                    )}
-                                                </div>
+                                                        <div>
+                                                            <span className="block text-neutral-500">
+                                                                PPh 21 TER
+                                                            </span>
+                                                            <span className="font-semibold text-blue-600 dark:text-blue-400">
+                                                                {formatRupiah(
+                                                                    run.total_tax,
+                                                                )}
+                                                            </span>
+                                                        </div>
+                                                        <div>
+                                                            <span className="block text-neutral-500">
+                                                                BPJS Perusahaan
+                                                            </span>
+                                                            <span className="font-semibold text-purple-600 dark:text-purple-400">
+                                                                {formatRupiah(
+                                                                    run.total_bpjs_company,
+                                                                )}
+                                                            </span>
+                                                        </div>
+                                                        <div>
+                                                            <span className="block text-neutral-500">
+                                                                BPJS Karyawan
+                                                            </span>
+                                                            <span className="font-semibold text-amber-600 dark:text-amber-400">
+                                                                {formatRupiah(
+                                                                    run.total_bpjs_employee,
+                                                                )}
+                                                            </span>
+                                                        </div>
+                                                        <div>
+                                                            <span className="block text-neutral-500">
+                                                                Total Netto
+                                                                (THP)
+                                                            </span>
+                                                            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                                                                {formatRupiah(
+                                                                    run.total_net,
+                                                                )}
+                                                            </span>
+                                                        </div>
+                                                    </div>
 
-                                                <div className="grid grid-cols-2 gap-4 rounded-lg bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:grid-cols-5 text-xs">
-                                                    <div>
-                                                        <span className="text-neutral-500 block">Total Bruto (Gross)</span>
-                                                        <span className="font-semibold text-neutral-900 dark:text-neutral-100">{formatRupiah(run.total_gross)}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span className="text-neutral-500 block">PPh 21 TER</span>
-                                                        <span className="font-semibold text-blue-600 dark:text-blue-400">{formatRupiah(run.total_tax)}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span className="text-neutral-500 block">BPJS Perusahaan</span>
-                                                        <span className="font-semibold text-purple-600 dark:text-purple-400">{formatRupiah(run.total_bpjs_company)}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span className="text-neutral-500 block">BPJS Karyawan</span>
-                                                        <span className="font-semibold text-amber-600 dark:text-amber-400">{formatRupiah(run.total_bpjs_employee)}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span className="text-neutral-500 block">Total Netto (THP)</span>
-                                                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">{formatRupiah(run.total_net)}</span>
-                                                    </div>
-                                                </div>
-
-                                                <div className="overflow-x-auto rounded-lg border">
-                                                    <table className="w-full text-left text-sm">
-                                                        <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
-                                                            <tr>
-                                                                <th className="px-4 py-3 font-medium">NIK</th>
-                                                                <th className="px-4 py-3 font-medium">Karyawan</th>
-                                                                <th className="px-4 py-3 font-medium">Gaji Pokok</th>
-                                                                <th className="px-4 py-3 font-medium">Lembur</th>
-                                                                <th className="px-4 py-3 font-medium">PPh 21 TER</th>
-                                                                <th className="px-4 py-3 font-medium">BPJS Kar.</th>
-                                                                <th className="px-4 py-3 font-medium">Kasbon</th>
-                                                                <th className="px-4 py-3 font-medium">Take Home Pay</th>
-                                                                <th className="px-4 py-3 font-medium text-right">Aksi</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
-                                                            {run.payslips?.map((slip) => (
-                                                                <tr key={slip.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
-                                                                    <td className="px-4 py-3 font-mono text-xs">{slip.employee?.nik}</td>
-                                                                    <td className="px-4 py-3 font-medium">{slip.employee?.name}</td>
-                                                                    <td className="px-4 py-3">{formatRupiah(slip.basic_salary)}</td>
-                                                                    <td className="px-4 py-3 text-emerald-600 font-medium">{formatRupiah(slip.overtime_pay)}</td>
-                                                                    <td className="px-4 py-3">
-                                                                        <div className="flex items-center gap-1.5">
-                                                                            <Badge variant="outline" className="text-[10px] px-1.5 py-0">
-                                                                                Kat {slip.tax_pph21_ter_category} ({(slip.tax_pph21_rate * 100).toFixed(1)}%)
-                                                                            </Badge>
-                                                                            <span>{formatRupiah(slip.tax_pph21_amount)}</span>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td className="px-4 py-3 text-amber-600">
-                                                                        {formatRupiah(slip.bpjs_jht_employee + slip.bpjs_jp_employee + slip.bpjs_kes_employee)}
-                                                                    </td>
-                                                                    <td className="px-4 py-3 text-red-500">
-                                                                        {slip.loan_deduction > 0 ? formatRupiah(slip.loan_deduction) : '-'}
-                                                                    </td>
-                                                                    <td className="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">
-                                                                        {formatRupiah(slip.take_home_pay)}
-                                                                    </td>
-                                                                    <td className="px-4 py-3 text-right">
-                                                                        <Link href={`/dashboard/payslips/${slip.id}`}>
-                                                                            <Button variant="ghost" size="sm" className="h-8 px-2 text-xs">
-                                                                                <Eye className="mr-1 h-3.5 w-3.5" />
-                                                                                Lihat Slip
-                                                                            </Button>
-                                                                        </Link>
-                                                                    </td>
+                                                    <div className="overflow-x-auto rounded-lg border">
+                                                        <table className="w-full text-left text-sm">
+                                                            <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
+                                                                <tr>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        NIK
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        Karyawan
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        Gaji
+                                                                        Pokok
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        Lembur
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        PPh 21
+                                                                        TER
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        BPJS
+                                                                        Kar.
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        Kasbon
+                                                                    </th>
+                                                                    <th className="px-4 py-3 font-medium">
+                                                                        Take
+                                                                        Home Pay
+                                                                    </th>
+                                                                    <th className="px-4 py-3 text-right font-medium">
+                                                                        Aksi
+                                                                    </th>
                                                                 </tr>
-                                                            ))}
-                                                        </tbody>
-                                                    </table>
+                                                            </thead>
+                                                            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                                                {run.payslips?.map(
+                                                                    (slip) => (
+                                                                        <tr
+                                                                            key={
+                                                                                slip.id
+                                                                            }
+                                                                            className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50"
+                                                                        >
+                                                                            <td className="px-4 py-3 font-mono text-xs">
+                                                                                {
+                                                                                    slip
+                                                                                        .employee
+                                                                                        ?.nik
+                                                                                }
+                                                                            </td>
+                                                                            <td className="px-4 py-3 font-medium">
+                                                                                {
+                                                                                    slip
+                                                                                        .employee
+                                                                                        ?.name
+                                                                                }
+                                                                            </td>
+                                                                            <td className="px-4 py-3">
+                                                                                {formatRupiah(
+                                                                                    slip.basic_salary,
+                                                                                )}
+                                                                            </td>
+                                                                            <td className="px-4 py-3 font-medium text-emerald-600">
+                                                                                {formatRupiah(
+                                                                                    slip.overtime_pay,
+                                                                                )}
+                                                                            </td>
+                                                                            <td className="px-4 py-3">
+                                                                                <div className="flex items-center gap-1.5">
+                                                                                    <Badge
+                                                                                        variant="outline"
+                                                                                        className="px-1.5 py-0 text-[10px]"
+                                                                                    >
+                                                                                        Kat{' '}
+                                                                                        {
+                                                                                            slip.tax_pph21_ter_category
+                                                                                        }{' '}
+                                                                                        (
+                                                                                        {(
+                                                                                            slip.tax_pph21_rate *
+                                                                                            100
+                                                                                        ).toFixed(
+                                                                                            1,
+                                                                                        )}
+                                                                                        %)
+                                                                                    </Badge>
+                                                                                    <span>
+                                                                                        {formatRupiah(
+                                                                                            slip.tax_pph21_amount,
+                                                                                        )}
+                                                                                    </span>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td className="px-4 py-3 text-amber-600">
+                                                                                {formatRupiah(
+                                                                                    slip.bpjs_jht_employee +
+                                                                                        slip.bpjs_jp_employee +
+                                                                                        slip.bpjs_kes_employee,
+                                                                                )}
+                                                                            </td>
+                                                                            <td className="px-4 py-3 text-red-500">
+                                                                                {slip.loan_deduction >
+                                                                                0
+                                                                                    ? formatRupiah(
+                                                                                          slip.loan_deduction,
+                                                                                      )
+                                                                                    : '-'}
+                                                                            </td>
+                                                                            <td className="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">
+                                                                                {formatRupiah(
+                                                                                    slip.take_home_pay,
+                                                                                )}
+                                                                            </td>
+                                                                            <td className="px-4 py-3 text-right">
+                                                                                <Link
+                                                                                    href={`/dashboard/payslips/${slip.id}`}
+                                                                                >
+                                                                                    <Button
+                                                                                        variant="ghost"
+                                                                                        size="sm"
+                                                                                        className="h-8 px-2 text-xs"
+                                                                                    >
+                                                                                        <Eye className="mr-1 h-3.5 w-3.5" />
+                                                                                        Lihat
+                                                                                        Slip
+                                                                                    </Button>
+                                                                                </Link>
+                                                                            </td>
+                                                                        </tr>
+                                                                    ),
+                                                                )}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        ))}
+                                            ),
+                                        )}
                                     </div>
                                 )}
                             </CardContent>
@@ -441,10 +607,12 @@ export default function PayrollIndex({
                 <Card>
                     <CardHeader>
                         <CardTitle className="text-base font-semibold">
-                            Riwayat File Export Bank Transfer (Batch Disbursement)
+                            Riwayat File Export Bank Transfer (Batch
+                            Disbursement)
                         </CardTitle>
                         <CardDescription>
-                            File hasil generate payroll batch untuk diunggah ke internet banking korporat (BCA, Mandiri, BNI, BRI).
+                            File hasil generate payroll batch untuk diunggah ke
+                            internet banking korporat (BCA, Mandiri, BNI, BRI).
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="p-0">
@@ -452,36 +620,73 @@ export default function PayrollIndex({
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                                     <tr>
-                                        <th className="px-4 py-3 font-medium">Referensi Batch</th>
-                                        <th className="px-4 py-3 font-medium">Format Bank</th>
-                                        <th className="px-4 py-3 font-medium">Total Penerima</th>
-                                        <th className="px-4 py-3 font-medium">Total Nominal Transfer</th>
-                                        <th className="px-4 py-3 font-medium">Diexport Oleh</th>
-                                        <th className="px-4 py-3 font-medium text-right">Unduh</th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Referensi Batch
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Format Bank
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Total Penerima
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Total Nominal Transfer
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Diexport Oleh
+                                        </th>
+                                        <th className="px-4 py-3 text-right font-medium">
+                                            Unduh
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                                     {recentBatches.length === 0 ? (
                                         <tr>
-                                            <td colSpan={6} className="px-4 py-6 text-center text-sm text-neutral-500">
-                                                Belum ada file disbursement yang diekspor.
+                                            <td
+                                                colSpan={6}
+                                                className="px-4 py-6 text-center text-sm text-neutral-500"
+                                            >
+                                                Belum ada file disbursement yang
+                                                diekspor.
                                             </td>
                                         </tr>
                                     ) : (
                                         recentBatches.map((batch) => (
-                                            <tr key={batch.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
-                                                <td className="px-4 py-3 font-mono text-xs">{batch.batch_reference}</td>
+                                            <tr
+                                                key={batch.id}
+                                                className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50"
+                                            >
+                                                <td className="px-4 py-3 font-mono text-xs">
+                                                    {batch.batch_reference}
+                                                </td>
                                                 <td className="px-4 py-3">
-                                                    <Badge variant="outline">{batch.bank_name}</Badge>
+                                                    <Badge variant="outline">
+                                                        {batch.bank_name}
+                                                    </Badge>
                                                 </td>
-                                                <td className="px-4 py-3">{batch.total_records} Rekening</td>
+                                                <td className="px-4 py-3">
+                                                    {batch.total_records}{' '}
+                                                    Rekening
+                                                </td>
                                                 <td className="px-4 py-3 font-semibold text-emerald-600">
-                                                    {formatRupiah(batch.total_amount)}
+                                                    {formatRupiah(
+                                                        batch.total_amount,
+                                                    )}
                                                 </td>
-                                                <td className="px-4 py-3 text-neutral-500">{batch.exported_by?.name ?? '-'}</td>
+                                                <td className="px-4 py-3 text-neutral-500">
+                                                    {batch.exported_by?.name ??
+                                                        '-'}
+                                                </td>
                                                 <td className="px-4 py-3 text-right">
-                                                    <a href={`/dashboard/payroll/disbursements/${batch.id}/download`}>
-                                                        <Button variant="outline" size="sm" className="h-8 text-xs">
+                                                    <a
+                                                        href={`/dashboard/payroll/disbursements/${batch.id}/download`}
+                                                    >
+                                                        <Button
+                                                            variant="outline"
+                                                            size="sm"
+                                                            className="h-8 text-xs"
+                                                        >
                                                             <ArrowDownToLine className="mr-1.5 h-3.5 w-3.5" />
                                                             CSV
                                                         </Button>
@@ -497,12 +702,16 @@ export default function PayrollIndex({
                 </Card>
             </div>
 
-            <Dialog open={isCreatePeriodOpen} onOpenChange={setIsCreatePeriodOpen}>
+            <Dialog
+                open={isCreatePeriodOpen}
+                onOpenChange={setIsCreatePeriodOpen}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Buat Periode Penggajian Baru</DialogTitle>
                         <DialogDescription>
-                            Tentukan rentang tanggal kerja dan tanggal cut-off presensi/lembur.
+                            Tentukan rentang tanggal kerja dan tanggal cut-off
+                            presensi/lembur.
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleCreatePeriod} className="space-y-4">
@@ -512,18 +721,30 @@ export default function PayrollIndex({
                                 id="period_name"
                                 placeholder="Contoh: Payroll Januari 2026"
                                 value={newPeriodData.name}
-                                onChange={(e) => setNewPeriodData({ ...newPeriodData, name: e.target.value })}
+                                onChange={(e) =>
+                                    setNewPeriodData({
+                                        ...newPeriodData,
+                                        name: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="start_date">Tanggal Mulai</Label>
+                                <Label htmlFor="start_date">
+                                    Tanggal Mulai
+                                </Label>
                                 <Input
                                     id="start_date"
                                     type="date"
                                     value={newPeriodData.start_date}
-                                    onChange={(e) => setNewPeriodData({ ...newPeriodData, start_date: e.target.value })}
+                                    onChange={(e) =>
+                                        setNewPeriodData({
+                                            ...newPeriodData,
+                                            start_date: e.target.value,
+                                        })
+                                    }
                                     required
                                 />
                             </div>
@@ -533,28 +754,42 @@ export default function PayrollIndex({
                                     id="end_date"
                                     type="date"
                                     value={newPeriodData.end_date}
-                                    onChange={(e) => setNewPeriodData({ ...newPeriodData, end_date: e.target.value })}
+                                    onChange={(e) =>
+                                        setNewPeriodData({
+                                            ...newPeriodData,
+                                            end_date: e.target.value,
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                         </div>
                         <div>
-                            <Label htmlFor="cut_off_date">Tanggal Cut-Off Presensi & Lembur</Label>
+                            <Label htmlFor="cut_off_date">
+                                Tanggal Cut-Off Presensi & Lembur
+                            </Label>
                             <Input
                                 id="cut_off_date"
                                 type="date"
                                 value={newPeriodData.cut_off_date}
-                                onChange={(e) => setNewPeriodData({ ...newPeriodData, cut_off_date: e.target.value })}
+                                onChange={(e) =>
+                                    setNewPeriodData({
+                                        ...newPeriodData,
+                                        cut_off_date: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsCreatePeriodOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsCreatePeriodOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Simpan Periode
-                            </Button>
+                            <Button type="submit">Simpan Periode</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -563,22 +798,35 @@ export default function PayrollIndex({
             <Dialog open={isProcessRunOpen} onOpenChange={setIsProcessRunOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Jalankan Kalkulasi Otomatis Payroll</DialogTitle>
+                        <DialogTitle>
+                            Jalankan Kalkulasi Otomatis Payroll
+                        </DialogTitle>
                         <DialogDescription>
-                            Sistem akan mengagregasi gaji pokok, jam lembur approved, perhitungan PPh 21 TER (PMK 168/2023), BPJS Ketenagakerjaan & Kesehatan, serta potongan kasbon aktif.
+                            Sistem akan mengagregasi gaji pokok, jam lembur
+                            approved, perhitungan PPh 21 TER (PMK 168/2023),
+                            BPJS Ketenagakerjaan & Kesehatan, serta potongan
+                            kasbon aktif.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 py-2">
                         <div>
                             <Label>Pilih Cakupan Cabang</Label>
-                            <Select value={selectedBranchId} onValueChange={setSelectedBranchId}>
+                            <Select
+                                value={selectedBranchId}
+                                onValueChange={setSelectedBranchId}
+                            >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih cabang" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="all">Seluruh Cabang (Headquarters & Remote)</SelectItem>
+                                    <SelectItem value="all">
+                                        Seluruh Cabang (Headquarters & Remote)
+                                    </SelectItem>
                                     {branches.map((b) => (
-                                        <SelectItem key={b.id} value={b.id.toString()}>
+                                        <SelectItem
+                                            key={b.id}
+                                            value={b.id.toString()}
+                                        >
                                             {b.name} ({b.code})
                                         </SelectItem>
                                     ))}
@@ -587,11 +835,20 @@ export default function PayrollIndex({
                         </div>
                     </div>
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => setIsProcessRunOpen(false)}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setIsProcessRunOpen(false)}
+                        >
                             Batal
                         </Button>
-                        <Button onClick={handleExecuteProcess} disabled={isProcessing}>
-                            {isProcessing ? 'Memproses...' : 'Mulai Hitung Payroll'}
+                        <Button
+                            onClick={handleExecuteProcess}
+                            disabled={isProcessing}
+                        >
+                            {isProcessing
+                                ? 'Memproses...'
+                                : 'Mulai Hitung Payroll'}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -600,21 +857,30 @@ export default function PayrollIndex({
             <Dialog open={isExportBankOpen} onOpenChange={setIsExportBankOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Export File Transfer Bank (Batch Disbursement)</DialogTitle>
+                        <DialogTitle>
+                            Export File Transfer Bank (Batch Disbursement)
+                        </DialogTitle>
                         <DialogDescription>
-                            Pilih format perbankan tujuan untuk menghasilkan file siap upload internet banking korporat.
+                            Pilih format perbankan tujuan untuk menghasilkan
+                            file siap upload internet banking korporat.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 py-2">
                         <div>
                             <Label>Format File Perbankan</Label>
-                            <Select value={selectedBankFormat} onValueChange={setSelectedBankFormat}>
+                            <Select
+                                value={selectedBankFormat}
+                                onValueChange={setSelectedBankFormat}
+                            >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih bank" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {bankFormats.map((f) => (
-                                        <SelectItem key={f.value} value={f.value}>
+                                        <SelectItem
+                                            key={f.value}
+                                            value={f.value}
+                                        >
                                             {f.label}
                                         </SelectItem>
                                     ))}
@@ -623,7 +889,11 @@ export default function PayrollIndex({
                         </div>
                     </div>
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => setIsExportBankOpen(false)}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setIsExportBankOpen(false)}
+                        >
                             Batal
                         </Button>
                         <Button onClick={handleExportBank}>

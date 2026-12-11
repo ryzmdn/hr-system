@@ -32,4 +32,3 @@ class UpdateBranchRequest extends FormRequest
         ];
     }
 }
-

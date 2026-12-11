@@ -111,4 +111,3 @@ class OrganizationController extends Controller
         return back()->with('success', 'Posisi jabatan baru berhasil ditambahkan.');
     }
 }
-

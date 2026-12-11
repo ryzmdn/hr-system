@@ -31,12 +31,11 @@ class ExecutiveAnalyticsController extends Controller
     public function exportWlkp(): HttpResponse
     {
         $csvContent = $this->analyticsService->generateWlkpCsv();
-        $filename = 'WLKP_Report_' . Carbon::now()->format('YmdHis') . '.csv';
+        $filename = 'WLKP_Report_'.Carbon::now()->format('YmdHis').'.csv';
 
         return response($csvContent, 200, [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
         ]);
     }
 }
-

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\CandidateStage;
-use App\Enums\EmploymentStatus;
 use App\Enums\JobPostingStatus;
 use App\Models\Branch;
 use App\Models\Department;
@@ -150,4 +149,3 @@ class RecruitmentController extends Controller
         return redirect()->back()->with('success', 'Kandidat resmi di-hire dan data master karyawan baru berhasil dibuat.');
     }
 }
-

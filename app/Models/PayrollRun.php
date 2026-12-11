@@ -63,4 +63,3 @@ class PayrollRun extends Model
         return $this->hasMany(BankDisbursementBatch::class);
     }
 }
-

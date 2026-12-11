@@ -45,4 +45,3 @@ class ExperienceLetter extends Model
         return $this->belongsTo(Employee::class);
     }
 }
-

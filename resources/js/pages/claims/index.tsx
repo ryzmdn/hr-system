@@ -68,7 +68,8 @@ export default function ClaimsIndexPage({
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isCreateTypeOpen, setIsCreateTypeOpen] = useState(false);
     const [isApproveOpen, setIsApproveOpen] = useState(false);
-    const [selectedClaim, setSelectedClaim] = useState<ReimbursementRequestItem | null>(null);
+    const [selectedClaim, setSelectedClaim] =
+        useState<ReimbursementRequestItem | null>(null);
     const [approvedAmount, setApprovedAmount] = useState<number>(0);
 
     const [claimForm, setClaimForm] = useState({
@@ -94,21 +95,39 @@ export default function ClaimsIndexPage({
         }).format(val || 0);
     };
 
-    const totalAllocated = balances.reduce((acc, b) => acc + b.allocated_amount, 0);
+    const totalAllocated = balances.reduce(
+        (acc, b) => acc + b.allocated_amount,
+        0,
+    );
     const totalUsed = balances.reduce((acc, b) => acc + b.used_amount, 0);
-    const totalRemaining = balances.reduce((acc, b) => acc + b.remaining_amount, 0);
+    const totalRemaining = balances.reduce(
+        (acc, b) => acc + b.remaining_amount,
+        0,
+    );
 
     const { auth } = usePage<any>().props;
-    const isSuperAdmin = Boolean(auth?.user?.is_super_admin) || auth?.permissions?.includes('*');
-    const isFinance = auth?.user?.roles?.some((r: any) => r.code === 'finance_admin');
-    const canManageType = isSuperAdmin || isFinance || auth?.permissions?.includes('reimbursement.manage');
-    const canApprove = isSuperAdmin || isFinance || auth?.permissions?.includes('reimbursement.approve');
+    const isSuperAdmin =
+        Boolean(auth?.user?.is_super_admin) || auth?.permissions?.includes('*');
+    const isFinance = auth?.user?.roles?.some(
+        (r: any) => r.code === 'finance_admin',
+    );
+    const canManageType =
+        isSuperAdmin ||
+        isFinance ||
+        auth?.permissions?.includes('reimbursement.manage');
+    const canApprove =
+        isSuperAdmin ||
+        isFinance ||
+        auth?.permissions?.includes('reimbursement.approve');
 
     const handleCreateClaim = (e: React.FormEvent) => {
         e.preventDefault();
         const formData = new FormData();
         formData.append('employee_id', claimForm.employee_id);
-        formData.append('reimbursement_type_id', claimForm.reimbursement_type_id);
+        formData.append(
+            'reimbursement_type_id',
+            claimForm.reimbursement_type_id,
+        );
         formData.append('receipt_date', claimForm.receipt_date);
         formData.append('amount', claimForm.amount.toString());
         formData.append('description', claimForm.description);
@@ -121,7 +140,9 @@ export default function ClaimsIndexPage({
                 setIsCreateOpen(false);
                 setReceiptFile(null);
                 setClaimForm({
-                    employee_id: currentEmployee ? currentEmployee.id.toString() : '',
+                    employee_id: currentEmployee
+                        ? currentEmployee.id.toString()
+                        : '',
                     reimbursement_type_id: types[0]?.id?.toString() ?? '',
                     receipt_date: new Date().toISOString().substring(0, 10),
                     amount: 250000,
@@ -149,14 +170,18 @@ export default function ClaimsIndexPage({
         e.preventDefault();
         if (!selectedClaim) return;
 
-        router.post(`/dashboard/claims/${selectedClaim.id}/approve`, {
-            approved_amount: approvedAmount,
-        }, {
-            onSuccess: () => {
-                setIsApproveOpen(false);
-                setSelectedClaim(null);
+        router.post(
+            `/dashboard/claims/${selectedClaim.id}/approve`,
+            {
+                approved_amount: approvedAmount,
             },
-        });
+            {
+                onSuccess: () => {
+                    setIsApproveOpen(false);
+                    setSelectedClaim(null);
+                },
+            },
+        );
     };
 
     const handleMarkPaid = (id: number) => {
@@ -181,7 +206,8 @@ export default function ClaimsIndexPage({
                             Klaim & Reimbursement Karyawan
                         </h1>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                            Pengajuan klaim biaya medis, kacamata, transportasi, dan plafon tunjangan kesehatan tahunan.
+                            Pengajuan klaim biaya medis, kacamata, transportasi,
+                            dan plafon tunjangan kesehatan tahunan.
                         </p>
                     </div>
 
@@ -196,10 +222,7 @@ export default function ClaimsIndexPage({
                                 Kategori Klaim Baru
                             </Button>
                         )}
-                        <Button
-                            size="sm"
-                            onClick={() => setIsCreateOpen(true)}
-                        >
+                        <Button size="sm" onClick={() => setIsCreateOpen(true)}>
                             <Receipt className="mr-2 h-4 w-4" />
                             Ajukan Klaim
                         </Button>
@@ -218,7 +241,7 @@ export default function ClaimsIndexPage({
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                 {formatRupiah(totalAllocated)}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 Plafon gabungan kategori aktif
                             </p>
                         </CardContent>
@@ -235,7 +258,7 @@ export default function ClaimsIndexPage({
                             <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                                 {formatRupiah(totalUsed)}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 Klaim yang telah disetujui / dibayar
                             </p>
                         </CardContent>
@@ -252,7 +275,7 @@ export default function ClaimsIndexPage({
                             <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                                 {formatRupiah(totalRemaining)}
                             </div>
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="mt-1 text-xs text-neutral-500">
                                 Saldo tersedia untuk diajukan
                             </p>
                         </CardContent>
@@ -262,8 +285,11 @@ export default function ClaimsIndexPage({
                 {balances.length > 0 && (
                     <div className="grid gap-4 sm:grid-cols-4">
                         {balances.map((b) => (
-                            <div key={b.id} className="rounded-xl border bg-white p-4 shadow-sm dark:bg-neutral-900">
-                                <div className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+                            <div
+                                key={b.id}
+                                className="rounded-xl border bg-white p-4 shadow-sm dark:bg-neutral-900"
+                            >
+                                <div className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
                                     {b.type?.name}
                                 </div>
                                 <div className="mt-2 flex items-baseline justify-between">
@@ -293,7 +319,8 @@ export default function ClaimsIndexPage({
                             Daftar Pengajuan Klaim Reimbursement
                         </CardTitle>
                         <CardDescription>
-                            Daftar klaim yang diajukan dengan bukti kuitansi resmi.
+                            Daftar klaim yang diajukan dengan bukti kuitansi
+                            resmi.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="p-0">
@@ -301,49 +328,91 @@ export default function ClaimsIndexPage({
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                                     <tr>
-                                        <th className="px-4 py-3 font-medium">No. Klaim</th>
-                                        <th className="px-4 py-3 font-medium">Karyawan</th>
-                                        <th className="px-4 py-3 font-medium">Kategori</th>
-                                        <th className="px-4 py-3 font-medium">Tgl Kuitansi</th>
-                                        <th className="px-4 py-3 font-medium">Nominal Diajukan</th>
-                                        <th className="px-4 py-3 font-medium">Nominal Disetujui</th>
-                                        <th className="px-4 py-3 font-medium">Status</th>
-                                        <th className="px-4 py-3 font-medium text-right">Aksi</th>
+                                        <th className="px-4 py-3 font-medium">
+                                            No. Klaim
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Karyawan
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Kategori
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Tgl Kuitansi
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Nominal Diajukan
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Nominal Disetujui
+                                        </th>
+                                        <th className="px-4 py-3 font-medium">
+                                            Status
+                                        </th>
+                                        <th className="px-4 py-3 text-right font-medium">
+                                            Aksi
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                                     {requests.length === 0 ? (
                                         <tr>
-                                            <td colSpan={8} className="px-4 py-6 text-center text-sm text-neutral-500">
-                                                Belum ada pengajuan klaim reimbursement.
+                                            <td
+                                                colSpan={8}
+                                                className="px-4 py-6 text-center text-sm text-neutral-500"
+                                            >
+                                                Belum ada pengajuan klaim
+                                                reimbursement.
                                             </td>
                                         </tr>
                                     ) : (
                                         requests.map((req) => (
-                                            <tr key={req.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
-                                                <td className="px-4 py-3 font-mono font-medium text-xs">{req.claim_number}</td>
+                                            <tr
+                                                key={req.id}
+                                                className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50"
+                                            >
+                                                <td className="px-4 py-3 font-mono text-xs font-medium">
+                                                    {req.claim_number}
+                                                </td>
                                                 <td className="px-4 py-3 font-medium">
-                                                    <div>{req.employee?.name}</div>
-                                                    <div className="text-xs text-neutral-400 font-mono">{req.employee?.nik}</div>
+                                                    <div>
+                                                        {req.employee?.name}
+                                                    </div>
+                                                    <div className="font-mono text-xs text-neutral-400">
+                                                        {req.employee?.nik}
+                                                    </div>
                                                 </td>
                                                 <td className="px-4 py-3">
-                                                    <Badge variant="outline">{req.type?.name}</Badge>
+                                                    <Badge variant="outline">
+                                                        {req.type?.name}
+                                                    </Badge>
                                                 </td>
-                                                <td className="px-4 py-3 text-xs">{req.receipt_date}</td>
-                                                <td className="px-4 py-3 font-semibold">{formatRupiah(req.amount)}</td>
-                                                <td className="px-4 py-3 text-emerald-600 font-semibold">
-                                                    {req.approved_amount > 0 ? formatRupiah(req.approved_amount) : '-'}
+                                                <td className="px-4 py-3 text-xs">
+                                                    {req.receipt_date}
+                                                </td>
+                                                <td className="px-4 py-3 font-semibold">
+                                                    {formatRupiah(req.amount)}
+                                                </td>
+                                                <td className="px-4 py-3 font-semibold text-emerald-600">
+                                                    {req.approved_amount > 0
+                                                        ? formatRupiah(
+                                                              req.approved_amount,
+                                                          )
+                                                        : '-'}
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <Badge
                                                         variant={
-                                                            req.status === 'PAID'
+                                                            req.status ===
+                                                            'PAID'
                                                                 ? 'default'
-                                                                : req.status === 'APPROVED'
-                                                                ? 'secondary'
-                                                                : req.status === 'REJECTED'
-                                                                ? 'outline'
-                                                                : 'outline'
+                                                                : req.status ===
+                                                                    'APPROVED'
+                                                                  ? 'secondary'
+                                                                  : req.status ===
+                                                                      'REJECTED'
+                                                                    ? 'outline'
+                                                                    : 'outline'
                                                         }
                                                     >
                                                         {req.status}
@@ -351,33 +420,55 @@ export default function ClaimsIndexPage({
                                                 </td>
                                                 <td className="px-4 py-3 text-right">
                                                     <div className="flex items-center justify-end gap-1.5">
-                                                        {req.status === 'SUBMITTED' && canApprove && (
-                                                            <Button
-                                                                size="sm"
-                                                                variant="outline"
-                                                                className="h-8 text-xs"
-                                                                onClick={() => {
-                                                                    setSelectedClaim(req);
-                                                                    setApprovedAmount(req.amount);
-                                                                    setIsApproveOpen(true);
-                                                                }}
-                                                            >
-                                                                Setujui
-                                                            </Button>
-                                                        )}
-                                                        {req.status === 'APPROVED' && canApprove && (
-                                                            <Button
-                                                                size="sm"
-                                                                variant="default"
-                                                                className="h-8 text-xs"
-                                                                onClick={() => handleMarkPaid(req.id)}
-                                                            >
-                                                                Bayarkan
-                                                            </Button>
-                                                        )}
+                                                        {req.status ===
+                                                            'SUBMITTED' &&
+                                                            canApprove && (
+                                                                <Button
+                                                                    size="sm"
+                                                                    variant="outline"
+                                                                    className="h-8 text-xs"
+                                                                    onClick={() => {
+                                                                        setSelectedClaim(
+                                                                            req,
+                                                                        );
+                                                                        setApprovedAmount(
+                                                                            req.amount,
+                                                                        );
+                                                                        setIsApproveOpen(
+                                                                            true,
+                                                                        );
+                                                                    }}
+                                                                >
+                                                                    Setujui
+                                                                </Button>
+                                                            )}
+                                                        {req.status ===
+                                                            'APPROVED' &&
+                                                            canApprove && (
+                                                                <Button
+                                                                    size="sm"
+                                                                    variant="default"
+                                                                    className="h-8 text-xs"
+                                                                    onClick={() =>
+                                                                        handleMarkPaid(
+                                                                            req.id,
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    Bayarkan
+                                                                </Button>
+                                                            )}
                                                         {req.receipt_file_path && (
-                                                            <a href={`/storage/${req.receipt_file_path}`} target="_blank" rel="noreferrer">
-                                                                <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                                                            <a
+                                                                href={`/storage/${req.receipt_file_path}`}
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                            >
+                                                                <Button
+                                                                    variant="ghost"
+                                                                    size="sm"
+                                                                    className="h-8 w-8 p-0"
+                                                                >
                                                                     <Eye className="h-4 w-4" />
                                                                 </Button>
                                                             </a>
@@ -399,7 +490,8 @@ export default function ClaimsIndexPage({
                     <DialogHeader>
                         <DialogTitle>Ajukan Klaim Reimbursement</DialogTitle>
                         <DialogDescription>
-                            Pastikan kuitansi asli difoto dengan jelas dan nominal sesuai bukti transaksi.
+                            Pastikan kuitansi asli difoto dengan jelas dan
+                            nominal sesuai bukti transaksi.
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleCreateClaim} className="space-y-4">
@@ -407,14 +499,22 @@ export default function ClaimsIndexPage({
                             <Label>Karyawan</Label>
                             <Select
                                 value={claimForm.employee_id}
-                                onValueChange={(val) => setClaimForm({ ...claimForm, employee_id: val })}
+                                onValueChange={(val) =>
+                                    setClaimForm({
+                                        ...claimForm,
+                                        employee_id: val,
+                                    })
+                                }
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih karyawan" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {employees.map((emp) => (
-                                        <SelectItem key={emp.id} value={emp.id.toString()}>
+                                        <SelectItem
+                                            key={emp.id}
+                                            value={emp.id.toString()}
+                                        >
                                             {emp.name} ({emp.nik})
                                         </SelectItem>
                                     ))}
@@ -426,15 +526,24 @@ export default function ClaimsIndexPage({
                             <Label>Kategori Klaim</Label>
                             <Select
                                 value={claimForm.reimbursement_type_id}
-                                onValueChange={(val) => setClaimForm({ ...claimForm, reimbursement_type_id: val })}
+                                onValueChange={(val) =>
+                                    setClaimForm({
+                                        ...claimForm,
+                                        reimbursement_type_id: val,
+                                    })
+                                }
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih kategori" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {types.map((t) => (
-                                        <SelectItem key={t.id} value={t.id.toString()}>
-                                            {t.name} (Plafon: {formatRupiah(t.annual_limit)})
+                                        <SelectItem
+                                            key={t.id}
+                                            value={t.id.toString()}
+                                        >
+                                            {t.name} (Plafon:{' '}
+                                            {formatRupiah(t.annual_limit)})
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -443,41 +552,64 @@ export default function ClaimsIndexPage({
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="receipt_date">Tanggal Kuitansi</Label>
+                                <Label htmlFor="receipt_date">
+                                    Tanggal Kuitansi
+                                </Label>
                                 <Input
                                     id="receipt_date"
                                     type="date"
                                     value={claimForm.receipt_date}
-                                    onChange={(e) => setClaimForm({ ...claimForm, receipt_date: e.target.value })}
+                                    onChange={(e) =>
+                                        setClaimForm({
+                                            ...claimForm,
+                                            receipt_date: e.target.value,
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="claim_amount">Nominal Klaim (IDR)</Label>
+                                <Label htmlFor="claim_amount">
+                                    Nominal Klaim (IDR)
+                                </Label>
                                 <Input
                                     id="claim_amount"
                                     type="number"
                                     step="5000"
                                     value={claimForm.amount}
-                                    onChange={(e) => setClaimForm({ ...claimForm, amount: Number(e.target.value) })}
+                                    onChange={(e) =>
+                                        setClaimForm({
+                                            ...claimForm,
+                                            amount: Number(e.target.value),
+                                        })
+                                    }
                                     required
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <Label htmlFor="description">Deskripsi Pengeluaran</Label>
+                            <Label htmlFor="description">
+                                Deskripsi Pengeluaran
+                            </Label>
                             <Input
                                 id="description"
                                 placeholder="Contoh: Pembelian kacamata resep dokter mata"
                                 value={claimForm.description}
-                                onChange={(e) => setClaimForm({ ...claimForm, description: e.target.value })}
+                                onChange={(e) =>
+                                    setClaimForm({
+                                        ...claimForm,
+                                        description: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
 
                         <div>
-                            <Label htmlFor="receipt_file">Unggah Foto / PDF Bukti Kuitansi</Label>
+                            <Label htmlFor="receipt_file">
+                                Unggah Foto / PDF Bukti Kuitansi
+                            </Label>
                             <Input
                                 id="receipt_file"
                                 type="file"
@@ -491,12 +623,14 @@ export default function ClaimsIndexPage({
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsCreateOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Kirim Pengajuan Klaim
-                            </Button>
+                            <Button type="submit">Kirim Pengajuan Klaim</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -507,7 +641,8 @@ export default function ClaimsIndexPage({
                     <DialogHeader>
                         <DialogTitle>Buat Kategori Klaim Baru</DialogTitle>
                         <DialogDescription>
-                            Tentukan plafon tahunan dan kode kategori reimbursement.
+                            Tentukan plafon tahunan dan kode kategori
+                            reimbursement.
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleCreateType} className="space-y-4">
@@ -517,7 +652,12 @@ export default function ClaimsIndexPage({
                                 id="type_code"
                                 placeholder="OPTICAL"
                                 value={typeForm.code}
-                                onChange={(e) => setTypeForm({ ...typeForm, code: e.target.value })}
+                                onChange={(e) =>
+                                    setTypeForm({
+                                        ...typeForm,
+                                        code: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
@@ -527,28 +667,42 @@ export default function ClaimsIndexPage({
                                 id="type_name"
                                 placeholder="Klaim Kacamata & Lensa"
                                 value={typeForm.name}
-                                onChange={(e) => setTypeForm({ ...typeForm, name: e.target.value })}
+                                onChange={(e) =>
+                                    setTypeForm({
+                                        ...typeForm,
+                                        name: e.target.value,
+                                    })
+                                }
                                 required
                             />
                         </div>
                         <div>
-                            <Label htmlFor="type_limit">Plafon Tahunan (IDR)</Label>
+                            <Label htmlFor="type_limit">
+                                Plafon Tahunan (IDR)
+                            </Label>
                             <Input
                                 id="type_limit"
                                 type="number"
                                 step="100000"
                                 value={typeForm.annual_limit}
-                                onChange={(e) => setTypeForm({ ...typeForm, annual_limit: Number(e.target.value) })}
+                                onChange={(e) =>
+                                    setTypeForm({
+                                        ...typeForm,
+                                        annual_limit: Number(e.target.value),
+                                    })
+                                }
                                 required
                             />
                         </div>
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsCreateTypeOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsCreateTypeOpen(false)}
+                            >
                                 Batal
                             </Button>
-                            <Button type="submit">
-                                Simpan Kategori
-                            </Button>
+                            <Button type="submit">Simpan Kategori</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -559,22 +713,31 @@ export default function ClaimsIndexPage({
                     <DialogHeader>
                         <DialogTitle>Setujui Klaim Reimbursement</DialogTitle>
                         <DialogDescription>
-                            Klaim: {selectedClaim?.claim_number} - Diajukan: {formatRupiah(selectedClaim?.amount ?? 0)}
+                            Klaim: {selectedClaim?.claim_number} - Diajukan:{' '}
+                            {formatRupiah(selectedClaim?.amount ?? 0)}
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleApprove} className="space-y-4">
                         <div>
-                            <Label htmlFor="approved_amount">Nominal Yang Disetujui (IDR)</Label>
+                            <Label htmlFor="approved_amount">
+                                Nominal Yang Disetujui (IDR)
+                            </Label>
                             <Input
                                 id="approved_amount"
                                 type="number"
                                 value={approvedAmount}
-                                onChange={(e) => setApprovedAmount(Number(e.target.value))}
+                                onChange={(e) =>
+                                    setApprovedAmount(Number(e.target.value))
+                                }
                                 required
                             />
                         </div>
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={() => setIsApproveOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setIsApproveOpen(false)}
+                            >
                                 Batal
                             </Button>
                             <Button type="submit">
@@ -587,4 +750,3 @@ export default function ClaimsIndexPage({
         </AppLayout>
     );
 }
-

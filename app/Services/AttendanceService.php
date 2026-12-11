@@ -9,7 +9,6 @@ use App\Enums\AttendanceType;
 use App\Enums\VerificationStatus;
 use App\Models\AttendanceLog;
 use App\Models\AttendanceSummary;
-use App\Models\Branch;
 use App\Models\Employee;
 use App\Models\EmployeeRoster;
 use Carbon\Carbon;
@@ -131,7 +130,7 @@ class AttendanceService
         $parts = explode(',', $base64Data);
         $imageData = base64_decode(end($parts));
 
-        $fileName = "selfies/{$employeeId}/" . date('Ymd_His') . "_{$type}.jpg";
+        $fileName = "selfies/{$employeeId}/".date('Ymd_His')."_{$type}.jpg";
         Storage::disk('public')->put($fileName, $imageData);
 
         return $fileName;
@@ -198,4 +197,3 @@ class AttendanceService
         return $summary;
     }
 }
-

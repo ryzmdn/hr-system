@@ -148,7 +148,7 @@ class PayrollSeeder extends Seeder
         $prevMonth = $now->copy()->subMonth();
 
         $olderPeriod = PayrollPeriod::firstOrCreate(
-            ['name' => 'Payroll ' . $twoMonthsAgo->translatedFormat('F Y')],
+            ['name' => 'Payroll '.$twoMonthsAgo->translatedFormat('F Y')],
             [
                 'start_date' => $twoMonthsAgo->copy()->startOfMonth()->toDateString(),
                 'end_date' => $twoMonthsAgo->copy()->endOfMonth()->toDateString(),
@@ -158,7 +158,7 @@ class PayrollSeeder extends Seeder
         );
 
         $prevPeriod = PayrollPeriod::firstOrCreate(
-            ['name' => 'Payroll ' . $prevMonth->translatedFormat('F Y')],
+            ['name' => 'Payroll '.$prevMonth->translatedFormat('F Y')],
             [
                 'start_date' => $prevMonth->copy()->startOfMonth()->toDateString(),
                 'end_date' => $prevMonth->copy()->endOfMonth()->toDateString(),
@@ -168,7 +168,7 @@ class PayrollSeeder extends Seeder
         );
 
         $currentPeriod = PayrollPeriod::firstOrCreate(
-            ['name' => 'Payroll ' . $now->translatedFormat('F Y')],
+            ['name' => 'Payroll '.$now->translatedFormat('F Y')],
             [
                 'start_date' => $now->copy()->startOfMonth()->toDateString(),
                 'end_date' => $now->copy()->endOfMonth()->toDateString(),

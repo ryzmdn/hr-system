@@ -244,4 +244,3 @@ class OrganizationSeeder extends Seeder
         );
     }
 }
-

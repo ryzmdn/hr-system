@@ -40,4 +40,3 @@ class ApprovalWorkflow extends Model
         return $this->hasMany(ApprovalTransaction::class, 'workflow_id');
     }
 }
-

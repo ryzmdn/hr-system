@@ -48,4 +48,3 @@ class RecruitmentCandidate extends Model
         return $this->belongsTo(Employee::class, 'hired_employee_id');
     }
 }
-
