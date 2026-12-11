@@ -6,9 +6,7 @@ namespace Database\Seeders;
 
 use App\Models\Permission;
 use App\Models\Role;
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class SecurityAndUserSeeder extends Seeder
 {
@@ -126,50 +124,5 @@ class SecurityAndUserSeeder extends Seeder
         })->pluck('id')->all();
         $employeeRole->permissions()->sync($employeePermissions);
 
-        $usersData = [
-            [
-                'name' => 'System Administrator',
-                'email' => 'admin@enterprise.co.id',
-                'roles' => [$superAdminRole->id],
-            ],
-            [
-                'name' => 'Ratna Sari Dewi',
-                'email' => 'hr.director@enterprise.co.id',
-                'roles' => [$hrAdminRole->id],
-            ],
-            [
-                'name' => 'Hendra Gunawan',
-                'email' => 'finance.manager@enterprise.co.id',
-                'roles' => [$financeAdminRole->id],
-            ],
-            [
-                'name' => 'Dian Pratama',
-                'email' => 'tech.lead@enterprise.co.id',
-                'roles' => [$deptManagerRole->id],
-            ],
-            [
-                'name' => 'Budi Santoso',
-                'email' => 'budi.santoso@enterprise.co.id',
-                'roles' => [$employeeRole->id],
-            ],
-            [
-                'name' => 'Siti Aminah',
-                'email' => 'siti.aminah@enterprise.co.id',
-                'roles' => [$employeeRole->id],
-            ],
-        ];
-
-        foreach ($usersData as $ud) {
-            $user = User::firstOrCreate(
-                ['email' => $ud['email']],
-                [
-                    'name' => $ud['name'],
-                    'password' => Hash::make('password123'),
-                    'email_verified_at' => now(),
-                ]
-            );
-
-            $user->roles()->sync($ud['roles']);
-        }
     }
 }
