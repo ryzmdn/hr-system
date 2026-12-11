@@ -1,0 +1,29 @@
+kind: wasmer.io/App.v0
+owner: your-wasmer-username
+name: hr-system
+package: .
+debug: false
+
+env:
+  APP_NAME: "HRIS Enterprise"
+  APP_ENV: "production"
+  APP_DEBUG: "false"
+  APP_URL: "https://hr-system.wasmer.app"
+  LOG_CHANNEL: "stderr"
+  DB_CONNECTION: "sqlite"
+  DB_DATABASE: "/app/database/database.sqlite"
+  SESSION_DRIVER: "database"
+  CACHE_STORE: "database"
+  QUEUE_CONNECTION: "sync"
+
+capabilities:
+  instaboot:
+    requests:
+      - path: /
+      - path: /up
+
+volumes:
+  - name: storage
+    mount: /app/storage
+  - name: database
+    mount: /app/database
