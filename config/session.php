@@ -18,7 +18,7 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'database'),
+    'driver' => env('SESSION_DRIVER', (env('DATABASE_URL') || env('DB_URL') || env('DB_CONNECTION')) ? 'database' : 'cookie'),
 
     /*
     |--------------------------------------------------------------------------
