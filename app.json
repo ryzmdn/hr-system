@@ -1,0 +1,46 @@
+{
+  "name": "HRIS Enterprise",
+  "description": "Sistem Informasi Sumber Daya Manusia (HRIS) berbasis Laravel 13, Inertia.js, dan React",
+  "buildpacks": [
+    {
+      "url": "heroku/php"
+    },
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0"
+    }
+  ],
+  "env": {
+    "APP_NAME": {
+      "value": "HRIS Enterprise"
+    },
+    "APP_ENV": {
+      "value": "production"
+    },
+    "APP_DEBUG": {
+      "value": "false"
+    },
+    "APP_KEY": {
+      "generator": "secret"
+    },
+    "LOG_CHANNEL": {
+      "value": "stderr"
+    },
+    "DB_CONNECTION": {
+      "value": "pgsql"
+    },
+    "SESSION_DRIVER": {
+      "value": "database"
+    },
+    "CACHE_STORE": {
+      "value": "database"
+    },
+    "QUEUE_CONNECTION": {
+      "value": "database"
+    }
+  }
+}

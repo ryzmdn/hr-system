@@ -1,0 +1,11 @@
+.phpunit.cache/
+tests/
+database/database.sqlite
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+app.yaml
+.wasmerignore
+*.bat
+*.py
